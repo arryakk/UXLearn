@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Game 2: Memory Match Figma - UXLearn</title>
+  <title>Game 2: Memory Match UI/UX - UXLearn</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/kids-theme.css">
   <style>
@@ -66,7 +66,7 @@
 
   <main class="mem-wrap">
     <div class="mem-hud">
-      <span>🧩 GAME 2: MEMORY MATCH SHORTCUT FIGMA</span>
+      <span>🧩 GAME 2: MEMORY MATCH ISTILAH UI/UX</span>
       <span>Pasangan: <b id="pairCount">0</b>/6 | Langkah: <b id="moveCount">0</b></span>
     </div>
 
@@ -78,12 +78,12 @@
 
   <script>
     const pairs = [
-      { id: 1, text: "Shift + A", match: "Auto Layout" },
-      { id: 2, text: "F", match: "Frame Tool" },
-      { id: 3, text: "R", match: "Rectangle" },
-      { id: 4, text: "T", match: "Text Tool" },
-      { id: 5, text: "Ctrl + G", match: "Group Layer" },
-      { id: 6, text: "Ctrl + D", match: "Duplicate" }
+      { id: 1, text: "Wireframe", match: "Sketsa Kerangka" },
+      { id: 2, text: "Prototype", match: "Simulasi Klik" },
+      { id: 3, text: "User Persona", match: "Profil Pengguna" },
+      { id: 4, text: "Whitespace", match: "Ruang Kosong" },
+      { id: 5, text: "Usability", match: "Kemudahan Pakai" },
+      { id: 6, text: "Kontras", match: "Kejelasan Warna" }
     ];
 
     let cards = [];
@@ -138,7 +138,7 @@
           document.getElementById("pairCount").textContent = matchedPairs;
           opened = [];
           if (matchedPairs === pairs.length) {
-            setTimeout(() => alert(`🎉 Hebat! Semua 6 pasangan shortcut Figma selesai dalam ${moves} langkah!`), 250);
+            setTimeout(() => alert(`🎉 Hebat! Semua 6 pasangan istilah UI/UX selesai dalam ${moves} langkah!`), 250);
           }
         } else {
           lock = true;

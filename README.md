@@ -9,7 +9,7 @@ Website portfolio dan platform pembelajaran interaktif UI/UX (**Tekbar Lintas Pr
 - **Sumber Belajar Digital:** Pemutar video pembelajaran UI/UX berbasis YouTube.
 - **Arcade Game Interaktif (Wajib Login Siswa):**
   - *Petualangan 2D UI/UX* (HTML5 Canvas)
-  - *Memory Match Shortcut Figma*
+  - *Memory Match Istilah UI/UX*
 - **Kelas Digital (LMS) & CBT (Supabase):**
   - **Mode Siswa:** Materi video + thumbnail YouTube, Tugas Project, Evaluasi 10 Soal, Ujian CBT berbasis Token, serta Edit Profil + Foto Profil.
   - **Mode Guru:** Kelola Pendahuluan, Materi, Tugas Project & Penilaian, Game per Pertemuan, Evaluasi, Bank Soal (CRUD + filter), dan Buat Ujian CBT.

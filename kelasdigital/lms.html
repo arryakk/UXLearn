@@ -217,7 +217,7 @@
     <aside class="lms-side">
       <div>
         <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:#38BDF8;">TEKBAR LINTAS PRODI</div>
-        <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; margin-top:4px;">Desain UI/UX Figma</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; margin-top:4px;">Desain UI/UX</div>
         <div style="font-size:12px; color:#94A3B8;">Putu Rangga · 2455011007</div>
 
         <div class="side-user">
@@ -338,9 +338,9 @@
       {
         id: "p1",
         pertemuan: "Pertemuan Umum",
-        judul: "Rancang Purwarupa UI/UX Figma",
-        deskripsi: "Rancang sebuah antarmuka pengguna (UI/UX) dan prototipe interaktif untuk studi kasus aplikasi pilihan Anda (Mobile atau Web) menggunakan Figma dengan memadukan aspek teknologi, prinsip desain, dan kebutuhan pengguna nyata.",
-        ketentuan: ["Minimal 3 frame utama", "Gunakan Auto Layout", "Sertakan link Figma publik"]
+        judul: "Rancang Purwarupa Antarmuka UI/UX",
+        deskripsi: "Rancang sebuah antarmuka pengguna (UI/UX) dan prototipe interaktif untuk studi kasus aplikasi pilihan Anda (Mobile atau Web) dengan memadukan aspek teknologi, prinsip desain, dan kebutuhan pengguna nyata.",
+        ketentuan: ["Minimal 3 layar utama", "Tata letak rapi & konsisten", "Sertakan link prototype publik"]
       }
     ];
 
@@ -655,7 +655,7 @@
     }
 
     const DEFAULT_GAME_CFG = {
-      pertemuan: "Pertemuan 7 - Figma sebagai Acuan Website",
+      pertemuan: "Pertemuan 7 - Desain Antarmuka & Prototype",
       gameTitle: "Petualangan 2D UI/UX (game.html)",
       students: [
         { username: "pelajar", name: "Pelajar Demo", status: "Belum Bermain", score: 0, note: "" }
@@ -680,7 +680,7 @@
                 <label style="font-size:12px; font-weight:700;">Pertemuan</label>
                 <select id="gmPertemuan" class="lms-input">
                   <option ${cfg.pertemuan.includes("Pertemuan 1") ? "selected" : ""}>Pertemuan 1 - Pengenalan UI/UX</option>
-                  <option ${cfg.pertemuan.includes("Pertemuan 7") ? "selected" : ""}>Pertemuan 7 - Figma sebagai Acuan Website</option>
+                  <option ${cfg.pertemuan.includes("Pertemuan 7") ? "selected" : ""}>Pertemuan 7 - Desain Antarmuka &amp; Prototype</option>
                 </select>
               </div>
               <div>
@@ -737,8 +737,8 @@
             </div>
             <div class="card-white">
               <span class="badge">GAME 2 · MEMORY MATCH</span>
-              <h3 style="margin:8px 0 6px;">Memory Match Shortcut Figma</h3>
-              <p style="color:#475569; font-size:13px;">Cocokkan 6 pasangan shortcut &amp; tool Figma secepat mungkin!</p>
+              <h3 style="margin:8px 0 6px;">Memory Match Istilah UI/UX</h3>
+              <p style="color:#475569; font-size:13px;">Cocokkan 6 pasangan konsep &amp; istilah UI/UX secepat mungkin!</p>
               <a class="lms-btn" style="display:inline-block;" href="../game-memory.html">Mainkan Memory Match →</a>
             </div>
           </div>
@@ -766,12 +766,12 @@
     const DEFAULT_EVAL_SETS = [
       {
         id: "ev-1",
-        judul: "Latihan 1 — Pemahaman TPACK & Figma",
+        judul: "Latihan 1 — Pemahaman Dasar UI/UX",
         pertemuan: "Pertemuan Umum",
         maks: 100,
         kkm: 75,
         soal: [
-          { q: "Shortcut Auto Layout di Figma adalah...", a: "Ctrl + Z", b: "Shift + A", c: "Ctrl + D", d: "Alt + R", k: "B" }
+          { q: "Tujuan utama dari User Experience (UX) adalah...", a: "Membuat teks warna-warni", b: "Membuat pengguna nyaman & tidak bingung", c: "Menambah iklan", d: "Memperberat aplikasi", k: "B" }
         ]
       }
     ];
@@ -790,7 +790,7 @@
             <h3 style="margin-top:0;">Buat Latihan Evaluasi Baru</h3>
             <div class="grid-4" style="margin-bottom:12px;">
               <input id="evJudul" class="lms-input" placeholder="Contoh: Latihan 2 — Wireframe">
-              <select id="evPertemuan" class="lms-input"><option>Pertemuan Umum</option><option>Pertemuan 7 - Figma</option></select>
+              <select id="evPertemuan" class="lms-input"><option>Pertemuan Umum</option><option>Pertemuan 7 - Desain Antarmuka</option></select>
               <input id="evMaks" class="lms-input" type="number" value="100" placeholder="Nilai Maks">
               <input id="evKkm" class="lms-input" type="number" value="75" placeholder="KKM">
             </div>
@@ -934,7 +934,7 @@
             </div>
             <textarea id="prDesc" class="lms-input" rows="2" style="margin-bottom:10px;" placeholder="Deskripsi tugas..."></textarea>
             <label style="font-size:12px; font-weight:700;">Ketentuan (1 baris = 1 poin)</label>
-            <textarea id="prKet" class="lms-input" rows="3" style="margin:6px 0 12px;" placeholder="Minimal 3 frame utama&#10;Gunakan Auto Layout&#10;Sertakan link Figma publik"></textarea>
+            <textarea id="prKet" class="lms-input" rows="3" style="margin:6px 0 12px;" placeholder="Minimal 3 layar utama&#10;Tata letak rapi &amp; konsisten&#10;Sertakan link prototype publik"></textarea>
             <button class="lms-btn" onclick="saveProjectTask()">Simpan Tugas Project</button>
             ${editingProjectId ? `<button class="lms-btn-soft" onclick="editingProjectId=null; renderPanel()">Batal</button>` : ""}
           </div>
@@ -996,7 +996,7 @@
               <p style="color:#475569; font-size:14px;">${p.deskripsi}</p>
               <ul style="font-size:13px; color:#334155;">${(p.ketentuan || []).map(k => `<li>${k}</li>`).join("")}</ul>
               <div style="display:flex; gap:8px; margin-top:12px;">
-                <input id="subLink-${p.id}" class="lms-input" placeholder="Tempel link Figma / GitHub project kamu...">
+                <input id="subLink-${p.id}" class="lms-input" placeholder="Tempel link prototype / GitHub project kamu...">
                 <button class="lms-btn" onclick="submitStudentProject('${p.id}')">Kumpulkan</button>
               </div>
             </div>
@@ -1059,7 +1059,7 @@
           <p style="font-size:13px; color:#64748B; margin:0 0 14px;">Langkah 1: Tentukan jumlah soal pilihan ganda (A–D) yang ingin dibuat terlebih dahulu.</p>
           <div class="grid-3">
             <div><label style="font-size:12px; font-weight:700;">Jumlah Soal *</label><input id="bsCount" class="lms-input" type="number" min="1" max="20" value="5"></div>
-            <div><label style="font-size:12px; font-weight:700;">Mata Pelajaran Awal *</label><input id="bsMapel" class="lms-input" value="Desain UI/UX Figma"></div>
+            <div><label style="font-size:12px; font-weight:700;">Mata Pelajaran Awal *</label><input id="bsMapel" class="lms-input" value="Desain UI/UX"></div>
             <div><label style="font-size:12px; font-weight:700;">Tema / Topik Awal *</label><input id="bsTema" class="lms-input" value="Auto Layout &amp; Component"></div>
           </div>
           <div style="display:flex; gap:8px; margin:12px 0;">
@@ -1147,7 +1147,7 @@
 
     function generateQuestionForms() {
       const count = Math.min(20, Math.max(1, Number(document.getElementById("bsCount").value || 1)));
-      const mapel = document.getElementById("bsMapel").value.trim() || "Desain UI/UX Figma";
+      const mapel = document.getElementById("bsMapel").value.trim() || "Desain UI/UX";
       const tema = document.getElementById("bsTema").value.trim() || "Umum";
       let html = "";
       for (let i = 0; i < count; i++) {
@@ -1216,8 +1216,8 @@
 
         <div class="card-white">
           <div class="grid-2">
-            <div><label style="font-size:12px; font-weight:700;">Judul Ujian *</label><input id="cbtJudul" class="lms-input" placeholder="Contoh: UAS Desain Antarmuka Figma"></div>
-            <div><label style="font-size:12px; font-weight:700;">Mata Pelajaran *</label><input id="cbtMapel" class="lms-input" value="Desain UI/UX Figma"></div>
+            <div><label style="font-size:12px; font-weight:700;">Judul Ujian *</label><input id="cbtJudul" class="lms-input" placeholder="Contoh: UAS Desain UI/UX"></div>
+            <div><label style="font-size:12px; font-weight:700;">Mata Pelajaran *</label><input id="cbtMapel" class="lms-input" value="Desain UI/UX"></div>
           </div>
           <div class="grid-4" style="margin-top:12px;">
             <div><label style="font-size:12px; font-weight:700;">Jadwal Mulai</label><input id="cbtMulai" class="lms-input" type="datetime-local"></div>
