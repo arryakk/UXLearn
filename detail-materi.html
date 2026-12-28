@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Materi - UXLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kids-theme.css">
+  <style>
+    .detail-wrapper {
+      max-width: 850px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+    }
+    .lesson-box {
+      background: #FFFFFF;
+      border: 3px solid var(--navy);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 8px 8px 0px var(--navy);
+    }
+    .lesson-cover {
+      height: 180px;
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      background: var(--purple);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0 28px;
+      box-shadow: 5px 5px 0px var(--navy);
+      font-size: 64px;
+    }
+    .lesson-cover span {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-top: 8px;
+    }
+    .lesson-box h2 {
+      margin-top: 26px;
+      font-size: 22px;
+    }
+    .lesson-box p, .lesson-box li {
+      font-size: 16px;
+      line-height: 1.75;
+      font-weight: 600;
+    }
+    .lesson-tip {
+      background: var(--yellow);
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin: 24px 0;
+      box-shadow: 4px 4px 0px var(--navy);
+      font-weight: 700;
+    }
+    .lesson-actions {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 3px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .form-message {
+      font-weight: 800;
+      color: #15803D;
+      margin: 12px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar Simpel Tanpa Sidebar -->
+  <nav class="navbar">
+    <a class="logo" href="index.html">UX<span>Learn.</span> 🎨</a>
+    <div class="nav-actions">
+      <a class="btn btn-light" href="materi.html">← Daftar Misi</a>
+      <a href="profil.html" class="user-chip">🦊 <span id="userName">Pengguna</span></a>
+    </div>
+  </nav>
+
+  <main class="detail-wrapper">
+    <article class="lesson-box">
+      <span class="tag">MISI 1 · DASAR UI/UX</span>
+      <h1 style="margin: 12px 0 6px; font-size: 32px;">Pengenalan UI/UX Design</h1>
+      <p class="muted" style="margin: 0;">⏱️ Waktu belajar sekitar 15 menit · Tingkat pemula ⭐</p>
+
+      <div class="lesson-cover">
+        🎨
+        <span>DESIGN STARTS WITH PEOPLE</span>
+      </div>
+
+      <h2>Apa itu UI/UX Design? 🤔</h2>
+      <p>UI/UX Design adalah proses merancang produk digital (seperti aplikasi dan game) agar memiliki tampilan yang jelas, warna-warni, mudah digunakan, dan sesuai dengan kebutuhan pengguna.</p>
+
+      <h2>1. User Interface (UI) — Tampilan Luar 👀</h2>
+      <p>User Interface atau UI adalah bagian visual yang berinteraksi langsung dengan pengguna. Contohnya tombol, warna, ikon, tipografi (huruf), menu, dan tata letak pada aplikasi.</p>
+      <ul>
+        <li>Memilih kombinasi warna yang ceria dan jelas.</li>
+        <li>Mengatur ukuran dan jenis huruf agar mudah dibaca.</li>
+        <li>Menyusun tombol dan komponen visual.</li>
+        <li>Membuat tampilan yang konsisten dari awal sampai akhir.</li>
+      </ul>
+
+      <h2>2. User Experience (UX) — Pengalaman Pakai ❤️</h2>
+      <p>User Experience atau UX adalah pengalaman pengguna ketika menggunakan sebuah produk. UX berfokus pada kemudahan, kenyamanan, dan kelancaran dalam menyelesaikan suatu tujuan.</p>
+      <ul>
+        <li>Memahami kebutuhan dan kesukaan pengguna.</li>
+        <li>Menganalisis masalah yang bikin pengguna bingung.</li>
+        <li>Menyusun alur penggunaan yang simpel.</li>
+        <li>Menguji kemudahan produk secara langsung.</li>
+      </ul>
+
+      <h2>3. Perbedaan UI dan UX ⚖️</h2>
+      <p><b>UI</b> berfokus pada tampilan luar dan elemen yang dilihat mata, sedangkan <b>UX</b> berfokus pada keseluruhan rasa nyaman dan kemudahan pengguna saat memakai produk tersebut.</p>
+
+      <div class="lesson-tip">
+        💡 <b>Contoh Mudah:</b> Pada aplikasi game atau toko online, <b>UI</b> mencakup warna tombol beli dan gambar karakter yang lucu. Sedangkan <b>UX</b> mencakup seberapa cepat dan gampang kamu menemukan tombol sampai selesai bermain tanpa kebingungan!
+      </div>
+
+      <div class="lesson-actions">
+        <div>
+          <button class="btn btn-primary" onclick="completeLesson()">Tandai Selesai ✓</button>
+          <p id="lessonMessage" class="form-message"></p>
+        </div>
+        <a href="materi-2.html" class="btn btn-light">Misi Berikutnya →</a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function completeLesson() {
+      localStorage.setItem('uxlearn_completed', '1');
+      document.getElementById('lessonMessage').textContent = '🎉 Yeay! Misi berhasil ditandai selesai (+50 Bintang ⭐)';
+    }
+  </script>
+</body>
+</html>

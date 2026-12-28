@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil - UXLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <a class="logo" href="dashboard.html">UX<span>Learn.</span></a>
+    <p class="side-label">MENU UTAMA</p>
+    <a class="side-link" href="dashboard.html">▦ Dashboard</a>
+    <a class="side-link" href="materi.html">▤ Materi Belajar</a>
+    <a class="side-link" href="quiz.html">✎ Quiz</a>
+    <p class="side-label">AKUN</p>
+    <a class="side-link active" href="profil.html">◉ Profil Saya</a>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header"><div><span class="muted">Halaman / Profil</span><h2>Profil Saya</h2></div></header>
+    <section class="profile-card">
+      <div class="profile-avatar">👤</div>
+      <h2 id="profileName">Pengguna</h2>
+      <p id="profileEmail" class="muted">email@example.com</p>
+      <span class="tag">ANGGOTA UXLEARN</span>
+    </section>
+
+    <section class="panel profile-form">
+      <h3>Informasi akun</h3>
+      <form id="profileForm">
+        <label>Nama lengkap</label>
+        <input id="editName" type="text" required>
+        <label>Email</label>
+        <input id="editEmail" type="email" disabled>
+        <button class="btn btn-primary" type="submit">Simpan Perubahan</button>
+        <p id="profileMessage" class="form-message"></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+  <script>
+    const user = JSON.parse(localStorage.getItem('uxlearn_user') || 'null') || {
+      name: 'Pengguna',
+      email: 'pengguna@uxlearn.id'
+    };
+
+    document.getElementById('profileName').textContent = user.name;
+    document.getElementById('profileEmail').textContent = user.email;
+    document.getElementById('editName').value = user.name;
+    document.getElementById('editEmail').value = user.email;
+
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      user.name = document.getElementById('editName').value.trim();
+      if (user.name.length < 2) {
+        document.getElementById('profileMessage').textContent = 'Nama lengkap minimal 2 karakter.';
+        return;
+      }
+
+      localStorage.setItem('uxlearn_user', JSON.stringify(user));
+
+      const users = JSON.parse(localStorage.getItem('uxlearn_users') || '[]');
+      const accountIndex = users.findIndex(account => account.email === user.email);
+      if (accountIndex !== -1) {
+        users[accountIndex].name = user.name;
+        localStorage.setItem('uxlearn_users', JSON.stringify(users));
+      }
+
+      document.getElementById('profileName').textContent = user.name;
+      document.getElementById('profileMessage').textContent = 'Profil berhasil diperbarui!';
+      document.getElementById('userName')?.replaceChildren(document.createTextNode(user.name));
+    });
+  </script>
+</body>
+</html>

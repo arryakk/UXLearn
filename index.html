@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UXLearn - Belajar UI/UX Sambil Bermain!</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kids-theme.css">
+  <style>
+    .play-hub {
+      max-width: 1050px;
+      margin: 40px auto 70px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .grid-3-arena {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+      text-align: left;
+    }
+    @media (max-width: 850px) {
+      .grid-3-arena { grid-template-columns: 1fr; }
+    }
+    .hub-card {
+      background: #FFFFFF;
+      border: 3px solid var(--navy);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 8px 8px 0px var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+      box-shadow: 12px 12px 0px var(--navy);
+    }
+    .hub-icon {
+      width: 68px;
+      height: 68px;
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 16px;
+      box-shadow: 4px 4px 0px var(--navy);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="index.html">UX<span>Learn.</span> 🎨</a>
+    <div class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="materi.html">📚 Materi</a>
+      <a href="game.html">🎮 Mini Game 2D</a>
+      <a href="asesmen.html">📝 Asesmen</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="materi.html">Mulai Belajar! 🚀</a>
+    </div>
+  </nav>
+
+  <main class="play-hub">
+    <span class="eyebrow">✨ DUNIA BELAJAR & BERMAIN UI/UX</span>
+    <h1 style="font-size: 38px; margin: 14px 0 10px;">Belajar Desain Jadi <span>Super Seru!</span> 🦊</h1>
+    <p style="max-width: 620px; margin: 0 auto; font-size: 16px; font-weight: 600; color: #475569;">
+      Baca misi rahasianya, mainkan mini game tebak desain, lalu uji pemahamanmu lewat Asesmen 10 soal!
+    </p>
+
+    <div class="grid-3-arena">
+      <!-- KARTU 1: MATERI BELAJAR -->
+      <div class="hub-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="hub-icon" style="background: var(--blue);">📚</div>
+            <span class="status-pill">8 Misi</span>
+          </div>
+          <h2 style="margin: 0 0 10px; font-size: 22px;">Materi Belajar Seru</h2>
+          <p style="font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 24px;">
+            Pelajari rahasia warna, bentuk tombol, dan cara bikin aplikasi gampang dipakai lewat cerita bergambar.
+          </p>
+        </div>
+        <a href="materi.html" class="btn btn-primary" style="text-align:center; padding:13px; font-size:15px;">
+          Baca Materi 📖
+        </a>
+      </div>
+
+      <!-- KARTU 2: MINI GAME -->
+      <div class="hub-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="hub-icon" style="background: var(--pink);">🎮</div>
+            <span class="status-pill">Asik!</span>
+          </div>
+          <h2 style="margin: 0 0 10px; font-size: 22px;">Mini Game 2D UI/UX</h2>
+          <p style="font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 24px;">
+            Kendalikan rubah 2D untuk mengumpulkan elemen UI/UX terbaik dan menghindari bug desain!
+          </p>
+        </div>
+        <a href="game.html" class="btn btn-primary" style="background: var(--pink) !important; text-align:center; padding:13px; font-size:15px;">
+          Main Game 2D 🕹️
+        </a>
+      </div>
+
+      <!-- KARTU 3: ASESMEN 10 SOAL -->
+      <div class="hub-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="hub-icon" style="background: var(--green);">📝</div>
+            <span class="status-pill">10 Soal</span>
+          </div>
+          <h2 style="margin: 0 0 10px; font-size: 22px;">Asesmen UI/UX</h2>
+          <p style="font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 24px;">
+            Uji pemahamanmu tentang materi UI/UX lewat 10 soal pilihan ganda seru dan lihat skor akhirmu!
+          </p>
+        </div>
+        <a href="asesmen.html" class="btn btn-primary" style="background: var(--green) !important; text-align:center; padding:13px; font-size:15px;">
+          Mulai Asesmen 📝
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 UXLearn. Tempat Belajar UI/UX Paling Seru! 🦊✨</footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

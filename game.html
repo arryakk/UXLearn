@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Game 2D UI/UX - UXLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kids-theme.css">
+  <style>
+    .game-container { max-width: 900px; margin: 24px auto 60px; padding: 0 20px; }
+    .hud-bar {
+      background: var(--pink);
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 14px 22px;
+      box-shadow: 6px 6px 0px var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-weight: 800;
+      font-size: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .canvas-card {
+      background: #FFFFFF;
+      border: 3px solid var(--navy);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 8px 8px 0px var(--navy);
+      text-align: center;
+    }
+    canvas {
+      width: 100%;
+      max-width: 840px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border: 3px solid var(--navy);
+      border-radius: 18px;
+      background: #BAE6FD;
+    }
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .touch-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      padding: 12px 18px;
+      font-size: 18px;
+      font-weight: 800;
+      border: 3px solid var(--navy);
+      border-radius: 14px;
+      background: var(--yellow);
+      box-shadow: 3px 3px 0px var(--navy);
+      cursor: pointer;
+      user-select: none;
+    }
+    .ctrl-btn:active { transform: translateY(2px); box-shadow: 1px 1px 0px var(--navy); }
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="index.html">UX<span>Learn.</span> 🎨</a>
+    <div class="nav-actions">
+      <a class="btn btn-light" href="index.html">← Menu Utama</a>
+      <a class="btn btn-primary" href="asesmen.html">📝 Asesmen 10 Soal</a>
+    </div>
+  </nav>
+
+  <main class="game-container">
+    <div class="hud-bar">
+      <span>🎮 PETUALANGAN 2D: KUMPULKAN ELEMEN UI/UX!</span>
+      <span>⭐ Skor: <b id="hudScore">0</b> | ❤️ Nyawa: <b id="hudLives">3</b> | 🏆 Rekor: <b id="hudBest">0</b></span>
+    </div>
+
+    <div class="canvas-card">
+      <canvas id="gameCanvas" width="840" height="440"></canvas>
+
+      <div class="controls-row">
+        <div class="touch-controls">
+          <button class="ctrl-btn" id="btnLeft">⬅️</button>
+          <button class="ctrl-btn" id="btnRight">➡️</button>
+          <button class="ctrl-btn" id="btnJump" style="background: var(--green);">⬆️ Lompat</button>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn btn-primary" id="startBtn" onclick="startGame()">▶️ Mulai / Ulang</button>
+        </div>
+      </div>
+
+      <div class="legend-row">
+        <span>⌨️ Kontrol: Panah / <b>A D</b> untuk jalan, <b>Spasi / W / ↑</b> untuk lompat</span>
+        <span>✨ Ambil: 🎨 🔘 📐 ⭐ (+10/+20)</span>
+        <span>🚫 Hindari: 🐛 😵 ⚠️ (-1 ❤️)</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const hudScore = document.getElementById("hudScore");
+    const hudLives = document.getElementById("hudLives");
+    const hudBest = document.getElementById("hudBest");
+
+    const BEST_KEY = "uxlearn_2d_best";
+    let bestScore = Number(localStorage.getItem(BEST_KEY) || 0);
+    hudBest.innerText = bestScore;
+
+    const GRAVITY = 0.58;
+    const GROUND_Y = 376;
+
+    const keys = { left: false, right: false, jump: false };
+
+    let state = "idle"; // idle | playing | gameover
+    let score = 0;
+    let lives = 3;
+    let frame = 0;
+    let tipText = "Kumpulkan elemen UI/UX bagus & hindari bug desain!";
+
+    const platforms = [
+      { x: 110, y: 280, w: 150, h: 18 },
+      { x: 345, y: 220, w: 160, h: 18 },
+      { x: 580, y: 275, w: 150, h: 18 }
+    ];
+
+    const player = {
+      x: 395,
+      y: GROUND_Y - 52,
+      w: 46,
+      h: 52,
+      vx: 0,
+      vy: 0,
+      speed: 5.2,
+      jumpPower: -13.2,
+      onGround: false,
+      facing: 1,
+      invuln: 0
+    };
+
+    let items = [];
+    let particles = [];
+    let popups = [];
+
+    const goodPool = [
+      { emoji: "🎨", label: "Warna Kontras", pts: 10, tip: "Warna kontras bikin tulisan mudah dibaca!" },
+      { emoji: "🔘", label: "Tombol Jelas", pts: 10, tip: "Tombol yang jelas memudahkan pengguna klik!" },
+      { emoji: "📐", label: "Layout Rapi", pts: 15, tip: "Grid & wireframe bikin tampilan tertata!" },
+      { emoji: "⭐", label: "UX Nyaman", pts: 20, tip: "UX yang baik bikin pengguna betah!" }
+    ];
+
+    const badPool = [
+      { emoji: "🐛", label: "Bug UI", tip: "Ups! Hindari bug desain!" },
+      { emoji: "😵", label: "Teks Rumit", tip: "Teks terlalu kecil bikin user bingung!" },
+      { emoji: "⚠️", label: "Pop-up Ganggu", tip: "Terlalu banyak pop-up bikin UX buruk!" }
+    ];
+
+    function resetGame() {
+      score = 0;
+      lives = 3;
+      frame = 0;
+      items = [];
+      particles = [];
+      popups = [];
+      player.x = 395;
+      player.y = GROUND_Y - player.h;
+      player.vx = 0;
+      player.vy = 0;
+      player.invuln = 0;
+      tipText = "Kumpulkan elemen UI/UX bagus & hindari bug desain!";
+      hudScore.innerText = score;
+      hudLives.innerText = lives;
+    }
+
+    function startGame() {
+      resetGame();
+      state = "playing";
+      spawnItem(true);
+      spawnItem(true);
+      spawnItem(false);
+    }
+
+    function spawnItem(isGood) {
+      const data = isGood
+        ? goodPool[Math.floor(Math.random() * goodPool.length)]
+        : badPool[Math.floor(Math.random() * badPool.length)];
+      const fromTop = Math.random() < 0.7;
+      items.push({
+        x: 40 + Math.random() * (canvas.width - 80),
+        y: fromTop ? -30 : GROUND_Y - 36,
+        vx: (Math.random() < 0.5 ? -1 : 1) * (isGood ? 0.9 : 1.8 + Math.min(score / 150, 2)),
+        vy: fromTop ? (1.6 + Math.random() * 1.4 + Math.min(score / 250, 1.5)) : 0,
+        size: 34,
+        isGood,
+        ...data
+      });
+    }
+
+    function addBurst(x, y, color) {
+      for (let i = 0; i < 10; i++) {
+        particles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6,
+          life: 24,
+          color
+        });
+      }
+    }
+
+    function update() {
+      if (state !== "playing") return;
+      frame++;
+
+      // Horizontal movement
+      if (keys.left) { player.vx = -player.speed; player.facing = -1; }
+      else if (keys.right) { player.vx = player.speed; player.facing = 1; }
+      else { player.vx *= 0.78; }
+
+      if (keys.jump && player.onGround) {
+        player.vy = player.jumpPower;
+        player.onGround = false;
+      }
+
+      player.vy += GRAVITY;
+      player.x += player.vx;
+      player.y += player.vy;
+
+      // Screen bounds
+      if (player.x < 10) player.x = 10;
+      if (player.x + player.w > canvas.width - 10) player.x = canvas.width - 10 - player.w;
+
+      // Platform collisions (only when falling)
+      player.onGround = false;
+      if (player.vy >= 0) {
+        for (const p of platforms) {
+          const prevBottom = player.y + player.h - player.vy;
+          if (
+            player.x + player.w - 8 > p.x &&
+            player.x + 8 < p.x + p.w &&
+            prevBottom <= p.y + 4 &&
+            player.y + player.h >= p.y
+          ) {
+            player.y = p.y - player.h;
+            player.vy = 0;
+            player.onGround = true;
+          }
+        }
+      }
+
+      // Ground collision
+      if (player.y + player.h >= GROUND_Y) {
+        player.y = GROUND_Y - player.h;
+        player.vy = 0;
+        player.onGround = true;
+      }
+
+      if (player.invuln > 0) player.invuln--;
+
+      // Spawn new items periodically
+      if (frame % 55 === 0) spawnItem(Math.random() < 0.72);
+
+      // Update items
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.x += it.vx;
+        it.y += it.vy;
+
+        if (it.x < 24 || it.x > canvas.width - 24) it.vx *= -1;
+        if (it.y > GROUND_Y - 18) {
+          it.y = GROUND_Y - 18;
+          it.vy = 0;
+        }
+
+        // Collision with player
+        const hit =
+          player.x < it.x + 18 &&
+          player.x + player.w > it.x - 18 &&
+          player.y < it.y + 18 &&
+          player.y + player.h > it.y - 18;
+
+        if (hit) {
+          if (it.isGood) {
+            score += it.pts;
+            hudScore.innerText = score;
+            tipText = it.tip;
+            if (score > bestScore) {
+              bestScore = score;
+              localStorage.setItem(BEST_KEY, String(bestScore));
+              hudBest.innerText = bestScore;
+            }
+            addBurst(it.x, it.y, "#22C55E");
+            popups.push({ x: it.x, y: it.y - 10, text: `+${it.pts}`, color: "#15803D", life: 36 });
+            items.splice(i, 1);
+          } else if (player.invuln === 0) {
+            lives--;
+            hudLives.innerText = lives;
+            tipText = it.tip;
+            player.invuln = 65;
+            addBurst(it.x, it.y, "#EF4444");
+            popups.push({ x: it.x, y: it.y - 10, text: "-1 ❤️", color: "#B91C1C", life: 40 });
+            items.splice(i, 1);
+            if (lives <= 0) {
+              state = "gameover";
+            }
+          }
+          continue;
+        }
+
+        // Cleanup old ground items
+        if (frame % 360 === 0 && items.length > 10) items.shift();
+      }
+
+      // Particles & popups
+      particles = particles.filter(pt => {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life--;
+        return pt.life > 0;
+      });
+      popups = popups.filter(pp => {
+        pp.y -= 1;
+        pp.life--;
+        return pp.life > 0;
+      });
+    }
+
+    function drawBackground() {
+      // Sky gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, "#7DD3FC");
+      grad.addColorStop(1, "#E0F2FE");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Sun
+      ctx.fillStyle = "#FDE047";
+      ctx.beginPath();
+      ctx.arc(760, 68, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#0F172A";
+      ctx.stroke();
+
+      // Clouds
+      ctx.fillStyle = "#FFFFFF";
+      for (let c = 0; c < 3; c++) {
+        const cx = ((c * 290 + frame * 0.35) % (canvas.width + 140)) - 70;
+        const cy = 65 + (c % 2) * 35;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+        ctx.arc(cx + 22, cy - 8, 26, 0, Math.PI * 2);
+        ctx.arc(cx + 46, cy, 20, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Ground
+      ctx.fillStyle = "#4ADE80";
+      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+      ctx.fillStyle = "#0F172A";
+      ctx.fillRect(0, GROUND_Y, canvas.width, 4);
+
+      // Platforms
+      for (const p of platforms) {
+        ctx.fillStyle = "#FBBF24";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(p.x, p.y, p.w, p.h, 8);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Tip banner
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.strokeStyle = "#0F172A";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(16, 14, 520, 34, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("💡 " + tipText, 28, 36);
+    }
+
+    function drawPlayer() {
+      if (player.invuln > 0 && Math.floor(player.invuln / 5) % 2 === 0) return;
+
+      ctx.save();
+      // Shadow
+      ctx.fillStyle = "rgba(15, 23, 42, 0.2)";
+      ctx.beginPath();
+      ctx.ellipse(player.x + player.w / 2, GROUND_Y + 2, 20, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Character card/body
+      ctx.fillStyle = "#F97316";
+      ctx.strokeStyle = "#0F172A";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(player.x, player.y + 8, player.w, player.h - 8, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // Fox emoji head
+      ctx.font = "34px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("🦊", player.x + player.w / 2, player.y + 34);
+      ctx.restore();
+    }
+
+    function draw() {
+      drawBackground();
+
+      // Items
+      ctx.textAlign = "center";
+      for (const it of items) {
+        ctx.beginPath();
+        ctx.arc(it.x, it.y, 20, 0, Math.PI * 2);
+        ctx.fillStyle = it.isGood ? "rgba(255,255,255,0.9)" : "rgba(254,202,202,0.95)";
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#0F172A";
+        ctx.stroke();
+        ctx.font = "24px sans-serif";
+        ctx.fillText(it.emoji, it.x, it.y + 8);
+      }
+
+      drawPlayer();
+
+      // Particles
+      for (const pt of particles) {
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Popups
+      for (const pp of popups) {
+        ctx.fillStyle = pp.color;
+        ctx.font = "bold 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(pp.text, pp.x, pp.y);
+      }
+
+      // Overlay for idle or gameover
+      if (state !== "playing") {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(canvas.width / 2 - 220, canvas.height / 2 - 95, 440, 190, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#0F172A";
+        ctx.textAlign = "center";
+        if (state === "idle") {
+          ctx.font = "bold 26px sans-serif";
+          ctx.fillText("🦊 Petualangan 2D UI/UX!", canvas.width / 2, canvas.height / 2 - 28);
+          ctx.font = "bold 15px sans-serif";
+          ctx.fillText("Kumpulkan 🎨 🔘 📐 ⭐ dan hindari 🐛 😵 ⚠️", canvas.width / 2, canvas.height / 2 + 8);
+          ctx.fillText("Tekan tombol 'Mulai / Ulang' di bawah untuk bermain!", canvas.width / 2, canvas.height / 2 + 42);
+        } else {
+          ctx.font = "bold 28px sans-serif";
+          ctx.fillText("🏁 Permainan Selesai!", canvas.width / 2, canvas.height / 2 - 32);
+          ctx.font = "bold 18px sans-serif";
+          ctx.fillText(`Skor Kamu: ${score}  |  Rekor Terbaik: ${bestScore}`, canvas.width / 2, canvas.height / 2 + 8);
+          ctx.font = "bold 15px sans-serif";
+          ctx.fillText("Klik 'Mulai / Ulang' untuk mencoba lagi!", canvas.width / 2, canvas.height / 2 + 46);
+        }
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // Keyboard listeners
+    window.addEventListener("keydown", e => {
+      if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = true;
+      if (["ArrowRight", "d", "D"].includes(e.key)) keys.right = true;
+      if (["ArrowUp", "w", "W", " "].includes(e.key)) {
+        keys.jump = true;
+        if (e.key === " ") e.preventDefault();
+      }
+    });
+    window.addEventListener("keyup", e => {
+      if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = false;
+      if (["ArrowRight", "d", "D"].includes(e.key)) keys.right = false;
+      if (["ArrowUp", "w", "W", " "].includes(e.key)) keys.jump = false;
+    });
+
+    // Touch/mouse button listeners
+    function bindHold(id, keyName) {
+      const el = document.getElementById(id);
+      const on = e => { e.preventDefault(); keys[keyName] = true; };
+      const off = e => { e.preventDefault(); keys[keyName] = false; };
+      el.addEventListener("mousedown", on);
+      el.addEventListener("mouseup", off);
+      el.addEventListener("mouseleave", off);
+      el.addEventListener("touchstart", on, { passive: false });
+      el.addEventListener("touchend", off, { passive: false });
+    }
+    bindHold("btnLeft", "left");
+    bindHold("btnRight", "right");
+    bindHold("btnJump", "jump");
+
+    loop();
+  </script>
+</body>
+</html>

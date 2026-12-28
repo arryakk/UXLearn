@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi - UXLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <a class="logo" href="dashboard.html">UX<span>Learn.</span></a>
+    <p class="side-label">MENU UTAMA</p>
+    <a class="side-link" href="dashboard.html">▦ Dashboard</a>
+    <a class="side-link active" href="materi.html">▤ Materi Belajar</a>
+    <a class="side-link" href="quiz.html">✎ Quiz</a>
+    <p class="side-label">AKUN</p>
+    <a class="side-link" href="profil.html">◉ Profil Saya</a>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header"><div><span class="muted">Halaman / Materi</span><h2>Materi Belajar</h2></div><a href="profil.html" class="user-chip">👤 <span id="userName">Pengguna</span></a></header>
+    <div class="page-intro"><span class="eyebrow">LEARNING CENTER</span><h1>Jelajahi materi UI/UX</h1><p>Pilih materi dan tingkatkan kemampuan desainmu.</p></div>
+
+    <div class="filter-row">
+      <input id="searchMaterial" type="text" placeholder="Cari materi..." oninput="filterMaterials()">
+      <select id="categoryFilter" onchange="filterMaterials()">
+        <option value="all">Semua kategori</option>
+        <option value="Dasar UI/UX">Dasar UI/UX</option>
+        <option value="UX Design">UX Design</option>
+        <option value="UI Design">UI Design</option>
+      </select>
+    </div>
+
+    <div class="material-grid" id="materialGrid">
+      <a class="material-card" data-category="Dasar UI/UX" href="https://www.youtube.com/watch?v=cF8-NdY7XgY" target="_blank" rel="noopener noreferrer"><div class="course-art art-purple">✳</div><span class="tag">DASAR UI/UX</span><h3>Pengenalan UI/UX Design</h3><p>Memahami pengertian dan perbedaan UI dan UX.</p><small>📚 15 menit · Pemula</small></a>
+      <a class="material-card" data-category="Dasar UI/UX" href="https://www.youtube.com/watch?v=e_v-kF5G0-g" target="_blank" rel="noopener noreferrer"><div class="course-art art-blue">◈</div><span class="tag">DASAR UI/UX</span><h3>Prinsip Desain Digital</h3><p>Mengenal prinsip dasar dalam desain digital.</p><small>📚 20 menit · Pemula</small></a>
+      <a class="material-card" data-category="UX Design" href="https://www.youtube.com/watch?v=Fp6CVJIi3Io" target="_blank" rel="noopener noreferrer"><div class="course-art art-orange">◎</div><span class="tag">UX DESIGN</span><h3>User Research</h3><p>Memahami kebutuhan dan masalah pengguna.</p><small>📚 25 menit · Menengah</small></a>
+      <a class="material-card" data-category="UX Design" href="https://www.youtube.com/watch?v=qYyYqCKAOz8" target="_blank" rel="noopener noreferrer"><div class="course-art art-green">⌘</div><span class="tag">UX DESIGN</span><h3>User Persona</h3><p>Membuat gambaran karakteristik target pengguna.</p><small>📚 20 menit · Menengah</small></a>
+      <a class="material-card" data-category="UI Design" href="https://www.youtube.com/watch?v=uboGmQN21-8" target="_blank" rel="noopener noreferrer"><div class="course-art art-pink">▧</div><span class="tag">UI DESIGN</span><h3>Warna dan Tipografi</h3><p>Mengenal penggunaan warna dan huruf.</p><small>📚 25 menit · Pemula</small></a>
+      <a class="material-card" data-category="UI Design" href="https://www.youtube.com/watch?v=fYlPQlJ1D5A" target="_blank" rel="noopener noreferrer"><div class="course-art art-blue">▣</div><span class="tag">UI DESIGN</span><h3>Layout dan Wireframe</h3><p>Menyusun struktur tampilan aplikasi.</p><small>📚 30 menit · Menengah</small></a>
+      <a class="material-card" data-category="UI Design" href="https://www.youtube.com/watch?v=ZSAjTds-UEE" target="_blank" rel="noopener noreferrer"><div class="course-art art-purple">✧</div><span class="tag">UI DESIGN</span><h3>Prototype Interaktif</h3><p>Membuat simulasi interaksi antarmuka.</p><small>📚 30 menit · Menengah</small></a>
+      <a class="material-card" data-category="UX Design" href="https://www.youtube.com/watch?v=s85r3DUaa7k" target="_blank" rel="noopener noreferrer"><div class="course-art art-orange">✓</div><span class="tag">UX DESIGN</span><h3>Usability Testing</h3><p>Menguji kemudahan penggunaan sebuah produk.</p><small>📚 20 menit · Menengah</small></a>
+    </div>
+    <p id="emptyMessage" class="muted" hidden>Materi tidak ditemukan.</p>
+  </main>
+  <script src="js/main.js"></script>
+  <script>
+    function filterMaterials() {
+      const search = document.getElementById('searchMaterial').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      let visible = 0;
+      document.querySelectorAll('.material-card').forEach(card => {
+        const matchText = card.innerText.toLowerCase().includes(search);
+        const matchCategory = category === 'all' || card.dataset.category === category;
+        card.hidden = !(matchText && matchCategory);
+        if (!card.hidden) visible++;
+      });
+      document.getElementById('emptyMessage').hidden = visible > 0;
+    }
+  </script>
+</body>
+</html>
