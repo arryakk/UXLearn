@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMS Tekbar Lintas Prodi — Desain UI/UX</title>
+  <link rel="stylesheet" href="../css/portfolio.css">
+  <style>
+    body { background: #F1F5F9; color: #0F172A; }
+    .lms-layout { display: grid; grid-template-columns: 265px 1fr; min-height: 100vh; }
+    .lms-side {
+      background: #0B1324;
+      color: #E2E8F0;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .side-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      margin: 16px 0;
+    }
+    .side-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38BDF8, #34D399);
+      color: #06101E;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-item:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
+    .nav-item.active { color: #FFFFFF; background: rgba(56, 189, 248, 0.16); border-left: 3px solid #38BDF8; }
+
+    .lms-right { display: flex; flex-direction: column; min-width: 0; }
+    .lms-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #E2E8F0;
+      padding: 14px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .top-nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .lms-main { padding: 28px 36px 48px; max-width: 1040px; width: 100%; }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .lms-main > * { animation: panelEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .card-white {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-white:hover {
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+    .avatar-upload-wrap {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .avatar-upload-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #0284C7, #10B981);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .avatar-upload-wrap:hover .avatar-upload-ring {
+      transform: scale(1.06);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28);
+    }
+    .avatar-cam-badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .upload-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284C7, #0D9488);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .upload-pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    }
+    .lms-btn, .lms-btn-soft, .lms-btn-danger {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lms-btn:hover, .lms-btn-soft:hover, .lms-btn-danger:hover {
+      transform: translateY(-1px);
+    }
+    .lms-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+    .lms-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #0284C7;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lms-btn-soft {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .lms-btn-danger {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #FECACA;
+      background: #FEE2E2;
+      color: #B91C1C;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #E0F2FE;
+      color: #0369A1;
+      margin-right: 6px;
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 900px) {
+      .lms-layout { grid-template-columns: 1fr; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .lms-topbar, .lms-main { padding-left: 16px; padding-right: 16px; }
+      .lms-topbar { flex-wrap: wrap; }
+      .card-white { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lms-layout">
+    <aside class="lms-side">
+      <div>
+        <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:#38BDF8;">TEKBAR LINTAS PRODI</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; margin-top:4px;">Desain UI/UX Figma</div>
+        <div style="font-size:12px; color:#94A3B8;">Putu Rangga · 2455011007</div>
+
+        <div class="side-user">
+          <div class="side-avatar" id="uAvatar">U</div>
+          <div>
+            <div id="uName" style="font-weight:700; font-size:14px;">Pengguna</div>
+            <div id="uRole" style="font-size:12px; color:#94A3B8;">Siswa</div>
+          </div>
+        </div>
+
+        <div id="sideNavItems"></div>
+      </div>
+
+      <div style="padding-top:16px; border-top:1px solid rgba(148,163,184,0.16);">
+        <div id="dbBadge" style="font-size:11px; color:#94A3B8; margin-bottom:10px;"></div>
+        <button class="nav-item" style="color:#FCA5A5;" onclick="logoutLms()">← Keluar / Ganti Akun</button>
+        <a class="nav-item" href="../index.html">🏠 Beranda Portfolio</a>
+      </div>
+    </aside>
+
+    <div class="lms-right">
+      <header class="lms-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <strong id="topSectionTitle" style="font-family:'Space Grotesk',sans-serif; font-size:16px;">Beranda</strong>
+          <span class="top-pill" id="topRolePill">Siswa</span>
+        </div>
+        <div class="top-nav-links">
+          <a class="lms-btn-soft" href="../sumberbelajar.html">📚 Sumber Belajar</a>
+          <a class="lms-btn-soft" href="../game.html">🎮 Game 2D</a>
+          <a class="lms-btn-soft" href="../index.html">🏠 Portfolio</a>
+        </div>
+      </header>
+
+      <main class="lms-main" id="lmsContent"></main>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT SOAL (GURU) -->
+  <div class="modal-backdrop" id="editQModal" onclick="if(event.target===this) closeEditQ()">
+    <div class="modal-box" style="background:#FFFFFF; color:#0F172A; border:1px solid #CBD5E1;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Edit Soal Bank Soal</h3>
+        <button class="lms-btn-soft" onclick="closeEditQ()">✕</button>
+      </div>
+      <input type="hidden" id="eqId">
+      <div class="grid-3" style="margin-bottom:10px;">
+        <input class="lms-input" id="eqMapel" placeholder="Mapel">
+        <input class="lms-input" id="eqTema" placeholder="Tema">
+        <select class="lms-input" id="eqTingkat"><option value="MUDAH">MUDAH</option><option value="SEDANG">SEDANG</option><option value="SULIT">SULIT</option></select>
+      </div>
+      <textarea class="lms-input" id="eqPertanyaan" rows="2" style="margin-bottom:10px;" placeholder="Pertanyaan"></textarea>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <input class="lms-input" id="eqA" placeholder="Opsi A">
+        <input class="lms-input" id="eqB" placeholder="Opsi B">
+        <input class="lms-input" id="eqC" placeholder="Opsi C">
+        <input class="lms-input" id="eqD" placeholder="Opsi D">
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <select class="lms-input" id="eqKunci"><option value="A">Kunci A</option><option value="B">Kunci B</option><option value="C">Kunci C</option><option value="D">Kunci D</option></select>
+        <input class="lms-input" id="eqPembahasan" placeholder="Pembahasan">
+      </div>
+      <button class="lms-btn" style="width:100%;" onclick="saveEditedQuestion()">Simpan Perubahan</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script>
+    const sessionUser = JSON.parse(localStorage.getItem("ux_session_user") || "null") || {
+      username: "pelajar",
+      full_name: "Pelajar Demo",
+      role: "siswa"
+    };
+    const isGuru = sessionUser.role === "guru";
+
+    function getAvatarUrl() {
+      const p = getStore("ux_student_profile_" + sessionUser.username, {});
+      return p.avatar || "";
+    }
+    function refreshSidebarAvatar() {
+      const el = document.getElementById("uAvatar");
+      const av = getAvatarUrl();
+      if (av) {
+        el.innerHTML = `<img src="${av}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+      } else {
+        el.textContent = (sessionUser.full_name || "U")[0].toUpperCase();
+      }
+    }
+
+    document.getElementById("uName").textContent = sessionUser.full_name || sessionUser.username;
+    document.getElementById("uRole").textContent = isGuru ? "Pengajar (Guru)" : "Pelajar (Siswa)";
+    refreshSidebarAvatar();
+    document.getElementById("topRolePill").textContent = isGuru ? "👨‍🏫 Mode Guru (Full Akses)" : "🎓 Mode Siswa";
+    document.getElementById("dbBadge").textContent = window.UXDB.isSupabaseConnected()
+      ? "🟢 Terhubung ke Supabase"
+      : "🟡 Mode Lokal";
+
+    // Local CMS helpers for Pendahuluan, Materi, Project, Submissions
+    const DEFAULT_INTRO = {
+      title: "Pengantar Desain Antarmuka Digital",
+      goals: [
+        "Memahami perbedaan User Interface (UI) dan User Experience (UX).",
+        "Menerapkan prinsip desain digital, warna, tipografi, dan layout wireframe.",
+        "Merancang prototype interaktif dan mengujinya melalui Usability Testing."
+      ]
+    };
+    const DEFAULT_MATERI = [
+      { id: "m1", title: "1. Pengenalan UI/UX Design", yt: "https://www.youtube.com/watch?v=cF8-NdY7XgY" },
+      { id: "m2", title: "2. Prinsip Desain Digital", yt: "https://www.youtube.com/watch?v=e_v-kF5G0-g" },
+      { id: "m3", title: "3. User Research", yt: "https://www.youtube.com/watch?v=Fp6CVJIi3Io" },
+      { id: "m4", title: "4. User Persona", yt: "https://www.youtube.com/watch?v=qYyYqCKAOz8" },
+      { id: "m5", title: "5. Warna & Tipografi", yt: "https://www.youtube.com/watch?v=uboGmQN21-8" },
+      { id: "m6", title: "6. Layout & Wireframe", yt: "https://www.youtube.com/watch?v=fYlPQlJ1D5A" },
+      { id: "m7", title: "7. Prototype Interaktif", yt: "https://www.youtube.com/watch?v=ZSAjTds-UEE" },
+      { id: "m8", title: "8. Usability Testing", yt: "https://www.youtube.com/watch?v=s85r3DUaa7k" }
+    ];
+    const DEFAULT_PROJECTS = [
+      {
+        id: "p1",
+        pertemuan: "Pertemuan Umum",
+        judul: "Rancang Purwarupa UI/UX Figma",
+        deskripsi: "Rancang sebuah antarmuka pengguna (UI/UX) dan prototipe interaktif untuk studi kasus aplikasi pilihan Anda (Mobile atau Web) menggunakan Figma dengan memadukan aspek teknologi, prinsip desain, dan kebutuhan pengguna nyata.",
+        ketentuan: ["Minimal 3 frame utama", "Gunakan Auto Layout", "Sertakan link Figma publik"]
+      }
+    ];
+
+    function getStore(k, def) {
+      try {
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : def;
+      } catch { return def; }
+    }
+    function setStore(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+    const menuItems = isGuru
+      ? [
+          { id: "beranda", label: "• Beranda" },
+          { id: "pendahuluan", label: "• 01 Pendahuluan" },
+          { id: "materi", label: "• 02 Materi" },
+          { id: "game", label: "• 03 Game" },
+          { id: "project", label: "• 04 Project" },
+          { id: "evaluasi", label: "• 05 Evaluasi" },
+          { id: "guru-bank-soal", label: "• 06 Bank Soal" },
+          { id: "cbt", label: "• 07 CBT (SEB)" }
+        ]
+      : [
+          { id: "beranda", label: "• Beranda" },
+          { id: "pendahuluan", label: "• 01 Pendahuluan" },
+          { id: "materi", label: "• 02 Materi Belajar" },
+          { id: "game", label: "• 03 Game Interaktif" },
+          { id: "project", label: "• 04 Tugas Project" },
+          { id: "evaluasi", label: "• 05 Evaluasi 10 Soal" },
+          { id: "cbt", label: "• 06 Ujian CBT (Siswa)" },
+          { id: "profil", label: "• 07 Profil Saya" }
+        ];
+
+    document.getElementById("sideNavItems").innerHTML = menuItems
+      .map(m => `<button class="nav-item" data-panel="${m.id}" onclick="openPanel('${m.id}')">${m.label}</button>`)
+      .join("");
+
+    function logoutLms() {
+      localStorage.removeItem("ux_session_user");
+      location.href = "index.html";
+    }
+
+    const params = new URLSearchParams(location.search);
+    let requestedPanel = params.get("panel") || "beranda";
+    if (!isGuru && requestedPanel === "guru-bank-soal") requestedPanel = "cbt";
+    let currentPanel = requestedPanel;
+    let editingProjectId = null;
+    let editingMateriId = null;
+
+    function openPanel(panel) {
+      currentPanel = panel;
+      document.querySelectorAll(".nav-item[data-panel]").forEach(b => b.classList.toggle("active", b.dataset.panel === panel));
+      const found = menuItems.find(m => m.id === panel);
+      document.getElementById("topSectionTitle").textContent = found ? found.label.replace("• ", "") : "Beranda";
+      renderPanel();
+    }
+
+    async function renderPanel() {
+      const box = document.getElementById("lmsContent");
+      const materiList = getStore("ux_cms_materi", DEFAULT_MATERI);
+
+      if (currentPanel === "beranda") {
+        const qs = await window.UXDB.getQuestions();
+        const exams = await window.UXDB.getExams();
+        const projects = getStore("ux_cms_projects", DEFAULT_PROJECTS);
+        const submissions = getStore("ux_cms_submissions", []);
+        const profileExtra = getStore("ux_student_profile_" + sessionUser.username, { nim: "", kelas: "TRPL", bio: "" });
+
+        box.innerHTML = isGuru
+          ? `
+            <div class="card-white" style="background:linear-gradient(135deg,#0F172A,#1E293B); color:#F8FAFC; border:none;">
+              <span class="badge" style="background:rgba(56,189,248,0.2); color:#7DD3FC;">RUANG KENDALI PENGAJAR</span>
+              <h1 style="margin:8px 0 6px; font-size:26px;">Selamat Datang, ${sessionUser.full_name}</h1>
+              <p style="margin:0 0 16px; color:#CBD5E1; font-size:14px;">Kelola seluruh konten pembelajaran, tugas project, bank soal, dan jadwal ujian CBT.</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="lms-btn" onclick="openPanel('guru-bank-soal')">+ Tambah Bank Soal</button>
+                <button class="lms-btn-soft" onclick="openPanel('project')">+ Tugas Project</button>
+                <button class="lms-btn-soft" onclick="openPanel('cbt')">+ Buat Ujian CBT</button>
+              </div>
+            </div>
+
+            <div class="grid-4" style="margin-bottom:20px;">
+              <div class="card-white" style="margin-bottom:0; padding:18px;"><div style="font-size:12px; color:#64748B;">Materi Video</div><h2 style="margin:6px 0 0;">${materiList.length}</h2></div>
+              <div class="card-white" style="margin-bottom:0; padding:18px;"><div style="font-size:12px; color:#64748B;">Bank Soal</div><h2 style="margin:6px 0 0;">${qs.length}</h2></div>
+              <div class="card-white" style="margin-bottom:0; padding:18px;"><div style="font-size:12px; color:#64748B;">Ujian CBT</div><h2 style="margin:6px 0 0;">${exams.length}</h2></div>
+              <div class="card-white" style="margin-bottom:0; padding:18px;"><div style="font-size:12px; color:#64748B;">Pengumpulan</div><h2 style="margin:6px 0 0;">${submissions.length}</h2></div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card-white">
+                <h3 style="margin-top:0;">📥 Pengumpulan Tugas Project</h3>
+                <p style="font-size:13px; color:#475569;">Terdapat <b>${projects.length}</b> tugas aktif dan <b>${submissions.length}</b> kiriman siswa.</p>
+                <button class="lms-btn-soft" onclick="openPanel('project')">Periksa Pengumpulan →</button>
+              </div>
+              <div class="card-white">
+                <h3 style="margin-top:0;">🧪 Ujian CBT Aktif</h3>
+                ${exams.length === 0
+                  ? `<p style="font-size:13px; color:#64748B;">Belum ada ujian CBT dibuat.</p>`
+                  : exams.slice(0, 2).map(ex => `<div style="font-size:13px; margin-bottom:6px;">• <b>${ex.judul}</b> (Token: <code>${ex.token}</code>)</div>`).join("")}
+                <button class="lms-btn-soft" style="margin-top:8px;" onclick="openPanel('cbt')">Kelola CBT →</button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="card-white" style="background:linear-gradient(135deg,#0284C7,#0D9488); color:#FFFFFF; border:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                <div style="display:flex; align-items:center; gap:16px;">
+                  ${profileExtra.avatar
+                    ? `<img src="${profileExtra.avatar}" alt="Foto Profil" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.6);">`
+                    : `<div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;">${(sessionUser.full_name || "P")[0].toUpperCase()}</div>`}
+                  <div>
+                    <span class="badge" style="background:rgba(255,255,255,0.22); color:#FFFFFF;">PORTAL BELAJAR SISWA</span>
+                    <h1 style="margin:6px 0 4px; font-size:26px;">Halo, ${sessionUser.full_name}! 👋</h1>
+                    <p style="margin:0; font-size:13px; opacity:0.92;">
+                      ${profileExtra.nim ? `NIM ${profileExtra.nim} · ` : ""}${profileExtra.kelas || "Kelas UI/UX"} ${profileExtra.bio ? `— ${profileExtra.bio}` : ""}
+                    </p>
+                  </div>
+                </div>
+                <button class="lms-btn-soft" onclick="openPanel('profil')">✏️ Edit Profil</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card-white">
+                <h3 style="margin-top:0;">🎯 Jalur Belajar Kamu</h3>
+                <div style="display:grid; gap:10px;">
+                  <button class="lms-btn-soft" style="text-align:left; padding:12px;" onclick="openPanel('materi')">📺 Tonton ${materiList.length} Video Materi UI/UX →</button>
+                  <button class="lms-btn-soft" style="text-align:left; padding:12px;" onclick="openPanel('game')">🎮 Mainkan Mini Game 2D UI/UX →</button>
+                  <button class="lms-btn-soft" style="text-align:left; padding:12px;" onclick="openPanel('project')">🧩 Kerjakan ${projects.length} Tugas Project →</button>
+                  <button class="lms-btn-soft" style="text-align:left; padding:12px;" onclick="openPanel('cbt')">📝 Ikuti Ujian CBT (${exams.length} tersedia) →</button>
+                </div>
+              </div>
+
+              <div class="card-white">
+                <h3 style="margin-top:0;">✏️ Edit Profil Siswa</h3>
+                <label style="font-size:12px; font-weight:700;">Nama Lengkap</label>
+                <input id="spNameDash" class="lms-input" style="margin-bottom:10px;" value="${sessionUser.full_name || ""}">
+                <div class="grid-2" style="margin-bottom:10px;">
+                  <div><label style="font-size:12px; font-weight:700;">NIM / NIS</label><input id="spNimDash" class="lms-input" value="${profileExtra.nim || ""}" placeholder="Contoh: 2455011007"></div>
+                  <div><label style="font-size:12px; font-weight:700;">Kelas / Prodi</label><input id="spKelasDash" class="lms-input" value="${profileExtra.kelas || "TRPL"}"></div>
+                </div>
+                <label style="font-size:12px; font-weight:700;">Bio Singkat</label>
+                <input id="spBioDash" class="lms-input" style="margin-bottom:12px;" value="${profileExtra.bio || ""}" placeholder="Ceritakan minat belajarmu...">
+                <button class="lms-btn" onclick="saveStudentProfile('Dash')">Simpan Profil ✓</button>
+                <span id="spMsgDash" style="font-size:12px; font-weight:700; color:#15803D; margin-left:10px;"></span>
+              </div>
+            </div>
+          `;
+      } else if (currentPanel === "profil" && !isGuru) {
+        const profileExtra = getStore("ux_student_profile_" + sessionUser.username, { nim: "", kelas: "TRPL", bio: "", avatar: "" });
+        box.innerHTML = `
+          <span class="badge">07 · PROFIL SISWA</span>
+          <h1 style="margin:6px 0 18px;">Edit Profil Siswa</h1>
+          <div class="card-white" style="max-width:580px;">
+            <div style="display:flex; align-items:center; gap:18px; margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid #E2E8F0; flex-wrap:wrap;">
+              <label for="spPhotoInput" class="avatar-upload-wrap" title="Klik untuk ganti foto profil">
+                <div class="avatar-upload-ring">
+                  ${profileExtra.avatar
+                    ? `<img id="spAvatarPreview" src="${profileExtra.avatar}" alt="Foto Profil" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#fff;">`
+                    : `<div id="spAvatarPreview" style="width:100%;height:100%;border-radius:50%;background:#E0F2FE;color:#0369A1;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;">${(sessionUser.full_name || "P")[0].toUpperCase()}</div>`}
+                </div>
+                <span class="avatar-cam-badge">📷</span>
+              </label>
+              <div>
+                <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Foto Profil</div>
+                <input type="file" id="spPhotoInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <label for="spPhotoInput" class="upload-pill-btn">✨ ${profileExtra.avatar ? "Ganti Foto Profil" : "Pilih Foto Profil"}</label>
+                  ${profileExtra.avatar ? `<button type="button" class="lms-btn-danger" onclick="removeAvatar()">🗑️ Hapus</button>` : ""}
+                </div>
+                <div style="font-size:11px; color:#64748B; margin-top:6px;">Format JPG, PNG, atau WEBP</div>
+              </div>
+            </div>
+            <label style="font-size:12px; font-weight:700;">Username</label>
+            <input class="lms-input" style="margin-bottom:10px; background:#F8FAFC;" value="${sessionUser.username}" disabled>
+            <label style="font-size:12px; font-weight:700;">Nama Lengkap</label>
+            <input id="spNamePage" class="lms-input" style="margin-bottom:10px;" value="${sessionUser.full_name || ""}">
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div><label style="font-size:12px; font-weight:700;">NIM / NIS</label><input id="spNimPage" class="lms-input" value="${profileExtra.nim || ""}" placeholder="2455011007"></div>
+              <div><label style="font-size:12px; font-weight:700;">Kelas / Prodi</label><input id="spKelasPage" class="lms-input" value="${profileExtra.kelas || "TRPL"}"></div>
+            </div>
+            <label style="font-size:12px; font-weight:700;">Bio Singkat</label>
+            <textarea id="spBioPage" class="lms-input" rows="3" style="margin-bottom:12px;">${profileExtra.bio || ""}</textarea>
+            <button class="lms-btn" onclick="saveStudentProfile('Page')">Simpan Perubahan Profil ✓</button>
+            <p id="spMsgPage" style="font-size:13px; font-weight:700; color:#15803D; margin:10px 0 0;"></p>
+          </div>
+        `;
+      } else if (currentPanel === "pendahuluan") {
+        const intro = getStore("ux_cms_intro", DEFAULT_INTRO);
+        box.innerHTML = `
+          <span class="badge">01 · PENDAHULUAN</span>
+          <h1 style="margin:6px 0 14px;">${intro.title}</h1>
+          <div class="card-white">
+            <h3>Tujuan Pembelajaran</h3>
+            <ul style="color:#475569; line-height:1.8;">
+              ${intro.goals.map(g => `<li>${g}</li>`).join("")}
+            </ul>
+          </div>
+          ${isGuru ? `
+            <div class="card-white">
+              <h3 style="margin-top:0;">Edit Pendahuluan (Mode Guru)</h3>
+              <label style="font-size:12px; font-weight:700;">Judul Pendahuluan</label>
+              <input id="inTitle" class="lms-input" style="margin-bottom:10px;" value="${intro.title}">
+              <label style="font-size:12px; font-weight:700;">Tujuan Pembelajaran (1 baris = 1 poin)</label>
+              <textarea id="inGoals" class="lms-input" rows="4" style="margin-bottom:12px;">${intro.goals.join("\n")}</textarea>
+              <button class="lms-btn" onclick="saveIntro()">Simpan Perubahan Pendahuluan</button>
+            </div>
+          ` : ""}
+        `;
+      } else if (currentPanel === "materi") {
+        box.innerHTML = `
+          <span class="badge">02 · MATERI VIDEO</span>
+          <h1 style="margin:6px 0 18px;">Materi Pembelajaran UI/UX (YouTube)</h1>
+          ${isGuru ? `
+            <div class="card-white">
+              <h3 style="margin-top:0;">${editingMateriId ? "Edit Materi Video" : "Tambah Materi Video (Mode Guru)"}</h3>
+              <div class="grid-2" style="margin-bottom:12px;">
+                <input id="mTitle" class="lms-input" placeholder="Judul Materi">
+                <input id="mUrl" class="lms-input" placeholder="Link YouTube (https://www.youtube.com/watch?v=...)">
+              </div>
+              <button class="lms-btn" onclick="saveMateri()">${editingMateriId ? "Simpan Perubahan Materi" : "Tambah Materi"}</button>
+              ${editingMateriId ? `<button class="lms-btn-soft" onclick="editingMateriId=null; renderPanel()">Batal</button>` : ""}
+            </div>
+          ` : ""}
+          <div class="grid-2">
+            ${materiList.map(v => {
+              const ytMatch = (v.yt || "").match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+              const ytId = ytMatch ? ytMatch[1] : "";
+              const thumbUrl = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "";
+              return `
+              <div class="card-white" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center; gap:14px;">
+                <div style="flex:1; min-width:0;">
+                  <h3 style="margin:0 0 10px; font-size:16px;">${v.title}</h3>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <a class="lms-btn" style="display:inline-block;" href="${v.yt}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>
+                    ${isGuru ? `
+                      <button class="lms-btn-soft" onclick="editMateri('${v.id}')">Edit</button>
+                      <button class="lms-btn-danger" onclick="deleteMateri('${v.id}')">Hapus</button>
+                    ` : ""}
+                  </div>
+                </div>
+                ${!isGuru && thumbUrl ? `
+                  <a href="${v.yt}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;">
+                    <img src="${thumbUrl}" alt="${v.title}" style="width:136px; height:82px; object-fit:cover; border-radius:12px; border:1px solid #CBD5E1; display:block;">
+                  </a>
+                ` : ""}
+              </div>
+            `;
+            }).join("")}
+          </div>
+        `;
+        if (isGuru && editingMateriId) {
+          const item = materiList.find(m => m.id === editingMateriId);
+          if (item) {
+            document.getElementById("mTitle").value = item.title;
+            document.getElementById("mUrl").value = item.yt;
+          }
+        }
+      } else if (currentPanel === "game") {
+        renderGamePanel(box);
+      } else if (currentPanel === "project") {
+        renderProjectPanel(box);
+      } else if (currentPanel === "evaluasi") {
+        renderEvaluasiPanel(box);
+      } else if (currentPanel === "guru-bank-soal" && isGuru) {
+        await renderBankSoal(box);
+      } else if (currentPanel === "cbt") {
+        if (isGuru) await renderCbtGuru(box);
+        else await renderCbtSiswa(box);
+      }
+    }
+
+    function handleAvatarUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const cur = getStore("ux_student_profile_" + sessionUser.username, {});
+        cur.avatar = reader.result;
+        setStore("ux_student_profile_" + sessionUser.username, cur);
+        refreshSidebarAvatar();
+        renderPanel();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeAvatar() {
+      const cur = getStore("ux_student_profile_" + sessionUser.username, {});
+      delete cur.avatar;
+      setStore("ux_student_profile_" + sessionUser.username, cur);
+      refreshSidebarAvatar();
+      renderPanel();
+    }
+
+    async function saveStudentProfile(suffix) {
+      const full_name = document.getElementById("spName" + suffix).value.trim();
+      const nim = document.getElementById("spNim" + suffix).value.trim();
+      const kelas = document.getElementById("spKelas" + suffix).value.trim();
+      const bio = document.getElementById("spBio" + suffix).value.trim();
+      if (full_name.length < 2) return alert("Nama lengkap minimal 2 karakter.");
+
+      sessionUser.full_name = full_name;
+      localStorage.setItem("ux_session_user", JSON.stringify(sessionUser));
+      const prev = getStore("ux_student_profile_" + sessionUser.username, {});
+      setStore("ux_student_profile_" + sessionUser.username, { ...prev, nim, kelas, bio });
+      await window.UXDB.updateProfile(sessionUser.username, full_name);
+
+      document.getElementById("uName").textContent = full_name;
+      refreshSidebarAvatar();
+      document.getElementById("spMsg" + suffix).textContent = "✅ Profil tersimpan!";
+      setTimeout(() => renderPanel(), 500);
+    }
+
+    const DEFAULT_GAME_CFG = {
+      pertemuan: "Pertemuan 7 - Figma sebagai Acuan Website",
+      gameTitle: "Petualangan 2D UI/UX (game.html)",
+      students: [
+        { username: "pelajar", name: "Pelajar Demo", status: "Belum Bermain", score: 0, note: "" }
+      ]
+    };
+
+    function renderGamePanel(box) {
+      const cfg = getStore("ux_cms_game", DEFAULT_GAME_CFG);
+      if (isGuru) {
+        box.innerHTML = `
+          <span class="badge">DASHBOARD GURU · 03 GAME</span>
+          <h1 style="margin:6px 0 6px;">Kelola Nilai &amp; Aktivitas Game per Pertemuan</h1>
+          <p style="color:#64748B; margin-top:0;">Pilih pertemuan untuk memantau status bermain serta mengelola nilai dan catatan game siswa.</p>
+
+          <div class="card-white">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <h3 style="margin:0;">Penetapan Game per Pertemuan</h3>
+              <a class="lms-btn-soft" href="../game.html" target="_blank">Buka Game 2D ↗</a>
+            </div>
+            <div class="grid-3" style="align-items:end;">
+              <div>
+                <label style="font-size:12px; font-weight:700;">Pertemuan</label>
+                <select id="gmPertemuan" class="lms-input">
+                  <option ${cfg.pertemuan.includes("Pertemuan 1") ? "selected" : ""}>Pertemuan 1 - Pengenalan UI/UX</option>
+                  <option ${cfg.pertemuan.includes("Pertemuan 7") ? "selected" : ""}>Pertemuan 7 - Figma sebagai Acuan Website</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:12px; font-weight:700;">Game dari Game Library</label>
+                <select id="gmLib" class="lms-input">
+                  <option ${cfg.gameTitle.includes("2D") ? "selected" : ""}>Petualangan 2D UI/UX (game.html)</option>
+                  <option ${cfg.gameTitle.includes("Asesmen") ? "selected" : ""}>Tantangan Asesmen Cepat (asesmen.html)</option>
+                </select>
+              </div>
+              <button class="lms-btn" onclick="saveGameAssignment()">Simpan Penetapan Game</button>
+            </div>
+            <div style="margin-top:12px;"><span class="badge">${cfg.pertemuan}: ${cfg.gameTitle}</span></div>
+          </div>
+
+          <div class="card-white">
+            <h3 style="margin-top:0;">Nilai &amp; Aktivitas Siswa</h3>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                <thead>
+                  <tr style="text-align:left; border-bottom:1px solid #E2E8F0; color:#64748B;">
+                    <th style="padding:10px 8px;">SISWA</th>
+                    <th style="padding:10px 8px;">STATUS</th>
+                    <th style="padding:10px 8px;">NILAI GAME (0-100)</th>
+                    <th style="padding:10px 8px;">CATATAN GURU</th>
+                    <th style="padding:10px 8px;">AKSI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${cfg.students.map((st, idx) => `
+                    <tr style="border-bottom:1px solid #F1F5F9;">
+                      <td style="padding:10px 8px;"><b>${st.name}</b><br><small style="color:#64748B;">@${st.username}</small></td>
+                      <td style="padding:10px 8px;"><span class="badge">${st.status}</span></td>
+                      <td style="padding:10px 8px;"><input id="gmScore-${idx}" class="lms-input" type="number" min="0" max="100" style="width:90px;" value="${st.score}"></td>
+                      <td style="padding:10px 8px;"><input id="gmNote-${idx}" class="lms-input" value="${st.note || ""}" placeholder="Catatan / feedback..."></td>
+                      <td style="padding:10px 8px;"><button class="lms-btn" onclick="saveStudentGameGrade(${idx})">Simpan</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        const best2d = Number(localStorage.getItem("uxlearn_2d_best") || 0);
+        box.innerHTML = `
+          <span class="badge">03 · GAME INTERAKTIF</span>
+          <h1 style="margin:6px 0 14px;">Pilih Game Edukasi UI/UX</h1>
+          <div class="grid-2">
+            <div class="card-white">
+              <span class="badge">GAME 1 · 2D CANVAS</span>
+              <h3 style="margin:8px 0 6px;">Petualangan 2D UI/UX</h3>
+              <p style="color:#475569; font-size:13px;">Rekor tertinggi kamu saat ini: <b>${best2d} poin</b>.</p>
+              <a class="lms-btn" style="display:inline-block;" href="../game.html">Mainkan Game 2D →</a>
+            </div>
+            <div class="card-white">
+              <span class="badge">GAME 2 · MEMORY MATCH</span>
+              <h3 style="margin:8px 0 6px;">Memory Match Shortcut Figma</h3>
+              <p style="color:#475569; font-size:13px;">Cocokkan 6 pasangan shortcut &amp; tool Figma secepat mungkin!</p>
+              <a class="lms-btn" style="display:inline-block;" href="../game-memory.html">Mainkan Memory Match →</a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function saveGameAssignment() {
+      const cfg = getStore("ux_cms_game", DEFAULT_GAME_CFG);
+      cfg.pertemuan = document.getElementById("gmPertemuan").value;
+      cfg.gameTitle = document.getElementById("gmLib").value;
+      setStore("ux_cms_game", cfg);
+      renderPanel();
+    }
+
+    function saveStudentGameGrade(idx) {
+      const cfg = getStore("ux_cms_game", DEFAULT_GAME_CFG);
+      cfg.students[idx].score = Number(document.getElementById(`gmScore-${idx}`).value || 0);
+      cfg.students[idx].note = document.getElementById(`gmNote-${idx}`).value.trim();
+      cfg.students[idx].status = "Sudah Dinilai";
+      setStore("ux_cms_game", cfg);
+      renderPanel();
+    }
+
+    const DEFAULT_EVAL_SETS = [
+      {
+        id: "ev-1",
+        judul: "Latihan 1 — Pemahaman TPACK & Figma",
+        pertemuan: "Pertemuan Umum",
+        maks: 100,
+        kkm: 75,
+        soal: [
+          { q: "Shortcut Auto Layout di Figma adalah...", a: "Ctrl + Z", b: "Shift + A", c: "Ctrl + D", d: "Alt + R", k: "B" }
+        ]
+      }
+    ];
+    let selectedEvalId = "ev-1";
+
+    function renderEvaluasiPanel(box) {
+      const sets = getStore("ux_cms_evals", DEFAULT_EVAL_SETS);
+      const activeSet = sets.find(s => s.id === selectedEvalId) || sets[0];
+      if (isGuru) {
+        box.innerHTML = `
+          <span class="badge">DASHBOARD GURU · 05</span>
+          <h1 style="margin:6px 0 6px;">Kelola Evaluasi &amp; Rekap Nilai</h1>
+          <p style="color:#64748B; margin-top:0;">Buat beberapa latihan per pertemuan, kelola soal pilihan ganda, dan pantau latihan siswa.</p>
+
+          <div class="card-white">
+            <h3 style="margin-top:0;">Buat Latihan Evaluasi Baru</h3>
+            <div class="grid-4" style="margin-bottom:12px;">
+              <input id="evJudul" class="lms-input" placeholder="Contoh: Latihan 2 — Wireframe">
+              <select id="evPertemuan" class="lms-input"><option>Pertemuan Umum</option><option>Pertemuan 7 - Figma</option></select>
+              <input id="evMaks" class="lms-input" type="number" value="100" placeholder="Nilai Maks">
+              <input id="evKkm" class="lms-input" type="number" value="75" placeholder="KKM">
+            </div>
+            <button class="lms-btn" onclick="createEvalSet()">Simpan Latihan Evaluasi</button>
+          </div>
+
+          <div class="card-white">
+            <h3 style="margin-top:0;">Daftar Latihan &amp; Kelola Soal</h3>
+            ${sets.map(s => `
+              <div class="card-white" style="padding:14px; margin-bottom:10px; background:#F8FAFC; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div><strong>${s.judul}</strong> · <span style="font-size:12px; color:#64748B;">${s.pertemuan} · ${(s.soal || []).length} soal · Maks ${s.maks} (KKM ${s.kkm})</span></div>
+                <div style="display:flex; gap:6px;">
+                  <button class="lms-btn-soft" onclick="selectedEvalId='${s.id}'; renderPanel()">Kelola Soal</button>
+                  <button class="lms-btn-danger" onclick="deleteEvalSet('${s.id}')">Hapus</button>
+                </div>
+              </div>
+            `).join("")}
+
+            ${activeSet ? `
+              <div style="margin-top:16px; padding-top:16px; border-top:1px solid #E2E8F0;">
+                <h4 style="margin:0 0 10px;">Tambah Soal ke: ${activeSet.judul} (${(activeSet.soal || []).length} Soal)</h4>
+                <input id="evQ" class="lms-input" style="margin-bottom:8px;" placeholder="Tuliskan pertanyaan pilihan ganda...">
+                <div class="grid-2" style="margin-bottom:8px;">
+                  <input id="evA" class="lms-input" placeholder="Pilihan A">
+                  <input id="evB" class="lms-input" placeholder="Pilihan B">
+                  <input id="evC" class="lms-input" placeholder="Pilihan C">
+                  <input id="evD" class="lms-input" placeholder="Pilihan D">
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <select id="evK" class="lms-input" style="width:140px;"><option value="A">Kunci A</option><option value="B">Kunci B</option><option value="C">Kunci C</option><option value="D">Kunci D</option></select>
+                  <button class="lms-btn" onclick="addEvalQuestion('${activeSet.id}')">Tambah Soal</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <span class="badge">05 · EVALUASI</span>
+          <h1 style="margin:6px 0 14px;">Evaluasi Pembelajaran UI/UX</h1>
+          <div class="card-white">
+            <h3 style="margin-top:0;">Asesmen Utama (10 Soal UI/UX)</h3>
+            <p style="color:#475569;">Uji pemahamanmu melalui 10 soal pilihan ganda lengkap dengan pembahasan.</p>
+            <a class="lms-btn" style="display:inline-block;" href="../asesmen.html">Mulai Evaluasi 10 Soal →</a>
+          </div>
+          ${sets.map(s => `
+            <div class="card-white">
+              <span class="badge">${s.pertemuan}</span>
+              <h3 style="margin:8px 0 4px;">${s.judul}</h3>
+              <p style="font-size:13px; color:#64748B; margin:0 0 12px;">${(s.soal || []).length} Soal · KKM ${s.kkm}</p>
+              <a class="lms-btn-soft" href="../asesmen.html">Kerjakan Latihan →</a>
+            </div>
+          `).join("")}
+        `;
+      }
+    }
+
+    function createEvalSet() {
+      const judul = document.getElementById("evJudul").value.trim();
+      if (!judul) return alert("Isi Judul Latihan.");
+      const sets = getStore("ux_cms_evals", DEFAULT_EVAL_SETS);
+      const id = "ev-" + Date.now();
+      sets.push({
+        id,
+        judul,
+        pertemuan: document.getElementById("evPertemuan").value,
+        maks: Number(document.getElementById("evMaks").value || 100),
+        kkm: Number(document.getElementById("evKkm").value || 75),
+        soal: []
+      });
+      selectedEvalId = id;
+      setStore("ux_cms_evals", sets);
+      renderPanel();
+    }
+    function deleteEvalSet(id) {
+      const sets = getStore("ux_cms_evals", DEFAULT_EVAL_SETS).filter(s => s.id !== id);
+      setStore("ux_cms_evals", sets);
+      renderPanel();
+    }
+    function addEvalQuestion(id) {
+      const q = document.getElementById("evQ").value.trim();
+      const a = document.getElementById("evA").value.trim();
+      const b = document.getElementById("evB").value.trim();
+      if (!q || !a || !b) return alert("Isi pertanyaan serta Pilihan A dan B.");
+      const sets = getStore("ux_cms_evals", DEFAULT_EVAL_SETS);
+      const target = sets.find(s => s.id === id);
+      if (target) {
+        target.soal = target.soal || [];
+        target.soal.push({
+          q, a, b,
+          c: document.getElementById("evC").value.trim(),
+          d: document.getElementById("evD").value.trim(),
+          k: document.getElementById("evK").value
+        });
+      }
+      setStore("ux_cms_evals", sets);
+      renderPanel();
+    }
+
+    function saveIntro() {
+      const title = document.getElementById("inTitle").value.trim();
+      const goals = document.getElementById("inGoals").value.split("\n").map(s => s.trim()).filter(Boolean);
+      setStore("ux_cms_intro", { title, goals });
+      renderPanel();
+    }
+
+    function saveMateri() {
+      const title = document.getElementById("mTitle").value.trim();
+      const yt = document.getElementById("mUrl").value.trim();
+      if (!title || !yt) return alert("Isi judul dan link YouTube.");
+      let list = getStore("ux_cms_materi", DEFAULT_MATERI);
+      if (editingMateriId) {
+        list = list.map(m => m.id === editingMateriId ? { ...m, title, yt } : m);
+        editingMateriId = null;
+      } else {
+        list.push({ id: "m-" + Date.now(), title, yt });
+      }
+      setStore("ux_cms_materi", list);
+      renderPanel();
+    }
+    function editMateri(id) { editingMateriId = id; renderPanel(); }
+    function deleteMateri(id) {
+      const list = getStore("ux_cms_materi", DEFAULT_MATERI).filter(m => m.id !== id);
+      setStore("ux_cms_materi", list);
+      renderPanel();
+    }
+
+    function renderProjectPanel(box) {
+      const projects = getStore("ux_cms_projects", DEFAULT_PROJECTS);
+      const submissions = getStore("ux_cms_submissions", []);
+      if (isGuru) {
+        box.innerHTML = `
+          <span class="badge">DASHBOARD GURU · 04 PROJECT</span>
+          <h1 style="margin:6px 0 18px;">Kelola Tugas Project &amp; Pengumpulan</h1>
+
+          <div class="card-white">
+            <h3 style="margin-top:0;">${editingProjectId ? "Edit Tugas Project" : "Tambah Tugas Project Baru"}</h3>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <input id="prJudul" class="lms-input" placeholder="Judul Tugas Project">
+              <input id="prPertemuan" class="lms-input" value="Pertemuan Umum" placeholder="Pertemuan / Topik">
+            </div>
+            <textarea id="prDesc" class="lms-input" rows="2" style="margin-bottom:10px;" placeholder="Deskripsi tugas..."></textarea>
+            <label style="font-size:12px; font-weight:700;">Ketentuan (1 baris = 1 poin)</label>
+            <textarea id="prKet" class="lms-input" rows="3" style="margin:6px 0 12px;" placeholder="Minimal 3 frame utama&#10;Gunakan Auto Layout&#10;Sertakan link Figma publik"></textarea>
+            <button class="lms-btn" onclick="saveProjectTask()">Simpan Tugas Project</button>
+            ${editingProjectId ? `<button class="lms-btn-soft" onclick="editingProjectId=null; renderPanel()">Batal</button>` : ""}
+          </div>
+
+          <div class="card-white">
+            <h3 style="margin-top:0;">Daftar Tugas Project (${projects.length})</h3>
+            ${projects.map(p => `
+              <div class="card-white" style="padding:16px; margin-bottom:10px; background:#F8FAFC;">
+                <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+                  <div>
+                    <span class="badge">${p.pertemuan}</span>
+                    <h4 style="margin:6px 0 4px;">${p.judul}</h4>
+                    <p style="margin:0; font-size:13px; color:#475569;">${p.deskripsi}</p>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="lms-btn-soft" onclick="editProjectTask('${p.id}')">Edit</button>
+                    <button class="lms-btn-danger" onclick="deleteProjectTask('${p.id}')">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card-white">
+            <h3 style="margin-top:0;">Pengumpulan Siswa (${submissions.length})</h3>
+            ${submissions.length === 0
+              ? `<p style="color:#64748B; text-align:center; padding:16px 0;">Belum ada pengumpulan project dari siswa.</p>`
+              : submissions.map((s, idx) => `
+                <div class="card-white" style="padding:14px; margin-bottom:10px; background:#F8FAFC;">
+                  <strong>${s.student}</strong> · <span class="badge">${s.status}</span>
+                  <div style="font-size:13px; margin:6px 0;"><a href="${s.link}" target="_blank" style="color:#0284C7;">${s.link}</a></div>
+                  <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                    <input class="lms-input" id="subNilai-${idx}" style="width:90px;" type="number" value="${s.nilai || ''}" placeholder="Nilai">
+                    <input class="lms-input" id="subFb-${idx}" style="flex:1;" value="${s.feedback || ''}" placeholder="Feedback guru...">
+                    <button class="lms-btn" onclick="gradeSubmission(${idx}, 'Dinilai')">Simpan Nilai</button>
+                    <button class="lms-btn-danger" onclick="gradeSubmission(${idx}, 'Perlu Revisi')">Perlu Revisi</button>
+                  </div>
+                </div>
+              `).join("")}
+          </div>
+        `;
+        if (editingProjectId) {
+          const item = projects.find(p => p.id === editingProjectId);
+          if (item) {
+            document.getElementById("prJudul").value = item.judul;
+            document.getElementById("prPertemuan").value = item.pertemuan;
+            document.getElementById("prDesc").value = item.deskripsi;
+            document.getElementById("prKet").value = (item.ketentuan || []).join("\n");
+          }
+        }
+      } else {
+        box.innerHTML = `
+          <span class="badge">04 · TUGAS PROJECT</span>
+          <h1 style="margin:6px 0 18px;">Tugas Project Desain UI/UX</h1>
+          ${projects.map(p => `
+            <div class="card-white">
+              <span class="badge">${p.pertemuan}</span>
+              <h3 style="margin:8px 0 6px;">${p.judul}</h3>
+              <p style="color:#475569; font-size:14px;">${p.deskripsi}</p>
+              <ul style="font-size:13px; color:#334155;">${(p.ketentuan || []).map(k => `<li>${k}</li>`).join("")}</ul>
+              <div style="display:flex; gap:8px; margin-top:12px;">
+                <input id="subLink-${p.id}" class="lms-input" placeholder="Tempel link Figma / GitHub project kamu...">
+                <button class="lms-btn" onclick="submitStudentProject('${p.id}')">Kumpulkan</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      }
+    }
+
+    function saveProjectTask() {
+      const judul = document.getElementById("prJudul").value.trim();
+      const pertemuan = document.getElementById("prPertemuan").value.trim() || "Pertemuan Umum";
+      const deskripsi = document.getElementById("prDesc").value.trim();
+      const ketentuan = document.getElementById("prKet").value.split("\n").map(s => s.trim()).filter(Boolean);
+      if (!judul) return alert("Isi Judul Tugas Project.");
+      let list = getStore("ux_cms_projects", DEFAULT_PROJECTS);
+      if (editingProjectId) {
+        list = list.map(p => p.id === editingProjectId ? { ...p, judul, pertemuan, deskripsi, ketentuan } : p);
+        editingProjectId = null;
+      } else {
+        list.unshift({ id: "p-" + Date.now(), judul, pertemuan, deskripsi, ketentuan });
+      }
+      setStore("ux_cms_projects", list);
+      renderPanel();
+    }
+    function editProjectTask(id) { editingProjectId = id; renderPanel(); }
+    function deleteProjectTask(id) {
+      setStore("ux_cms_projects", getStore("ux_cms_projects", DEFAULT_PROJECTS).filter(p => p.id !== id));
+      renderPanel();
+    }
+    function submitStudentProject(pid) {
+      const link = document.getElementById(`subLink-${pid}`).value.trim();
+      if (!link) return alert("Masukkan link project terlebih dahulu.");
+      const subs = getStore("ux_cms_submissions", []);
+      subs.unshift({ projectId: pid, student: sessionUser.full_name, link, status: "Menunggu Nilai", nilai: "", feedback: "" });
+      setStore("ux_cms_submissions", subs);
+      alert("Project berhasil dikumpulkan!");
+      document.getElementById(`subLink-${pid}`).value = "";
+    }
+    function gradeSubmission(idx, status) {
+      const subs = getStore("ux_cms_submissions", []);
+      subs[idx].nilai = document.getElementById(`subNilai-${idx}`).value;
+      subs[idx].feedback = document.getElementById(`subFb-${idx}`).value;
+      subs[idx].status = status;
+      setStore("ux_cms_submissions", subs);
+      renderPanel();
+    }
+
+    let cachedQuestions = [];
+    async function renderBankSoal(box) {
+      cachedQuestions = await window.UXDB.getQuestions();
+      const mapels = [...new Set(cachedQuestions.map(q => q.mapel))];
+      const temas = [...new Set(cachedQuestions.map(q => q.tema))];
+      box.innerHTML = `
+        <span class="badge">DASHBOARD GURU · 06</span>
+        <h1 style="margin:6px 0 6px;">Kelola Bank Soal</h1>
+        <p style="color:#64748B; margin-top:0;">Kelola soal pilihan ganda (A–D) berdasarkan mata pelajaran, tema, tingkat kesulitan, kunci jawaban, dan pembahasan.</p>
+
+        <div class="card-white">
+          <h3 style="margin:0 0 6px;">Tambah Soal ke Bank Soal</h3>
+          <p style="font-size:13px; color:#64748B; margin:0 0 14px;">Langkah 1: Tentukan jumlah soal pilihan ganda (A–D) yang ingin dibuat terlebih dahulu.</p>
+          <div class="grid-3">
+            <div><label style="font-size:12px; font-weight:700;">Jumlah Soal *</label><input id="bsCount" class="lms-input" type="number" min="1" max="20" value="5"></div>
+            <div><label style="font-size:12px; font-weight:700;">Mata Pelajaran Awal *</label><input id="bsMapel" class="lms-input" value="Desain UI/UX Figma"></div>
+            <div><label style="font-size:12px; font-weight:700;">Tema / Topik Awal *</label><input id="bsTema" class="lms-input" value="Auto Layout &amp; Component"></div>
+          </div>
+          <div style="display:flex; gap:8px; margin:12px 0;">
+            ${[1, 5, 10, 15, 20].map(n => `<button class="lms-btn-soft" onclick="document.getElementById('bsCount').value=${n}">${n} Soal</button>`).join("")}
+          </div>
+          <button class="lms-btn" onclick="generateQuestionForms()">Buat Form Soal →</button>
+          <div id="draftFormsArea" style="margin-top:18px;"></div>
+        </div>
+
+        <div class="card-white">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h3 style="margin:0;">Daftar Bank Soal (${cachedQuestions.length})</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="filterMapel" class="lms-input" style="width:auto;" onchange="filterBankList()">
+                <option value="">Semua Mapel</option>
+                ${mapels.map(m => `<option value="${m}">${m}</option>`).join("")}
+              </select>
+              <select id="filterTema" class="lms-input" style="width:auto;" onchange="filterBankList()">
+                <option value="">Semua Tema</option>
+                ${temas.map(t => `<option value="${t}">${t}</option>`).join("")}
+              </select>
+              <input id="filterSoal" class="lms-input" style="width:190px;" placeholder="Cari soal..." oninput="filterBankList()">
+            </div>
+          </div>
+          <div id="bankList">
+            ${cachedQuestions.map((q, idx) => `
+              <div class="card-white bank-item" data-mapel="${q.mapel}" data-tema="${q.tema}" data-text="${q.pertanyaan.toLowerCase()}" style="margin-bottom:12px; padding:16px;">
+                <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+                  <div>
+                    <div style="margin-bottom:8px;">
+                      <span class="badge">${q.mapel}</span>
+                      <span class="badge" style="background:#EEF2FF; color:#4338CA;">${q.tema}</span>
+                      <span class="badge" style="background:#FEF3C7; color:#92400E;">${q.tingkat}</span>
+                    </div>
+                    <strong>${idx + 1}. ${q.pertanyaan}</strong>
+                    <div style="font-size:12px; color:#15803D; font-weight:700; margin-top:6px;">Kunci: ${q.kunci}</div>
+                    <div style="font-size:12px; color:#64748B;">${q.pembahasan || ""}</div>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="lms-btn-soft" onclick="openEditQ('${q.id}')">Edit</button>
+                    <button class="lms-btn-danger" onclick="removeQuestion('${q.id}')">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function openEditQ(id) {
+      const q = cachedQuestions.find(x => x.id === id);
+      if (!q) return;
+      document.getElementById("eqId").value = q.id;
+      document.getElementById("eqMapel").value = q.mapel;
+      document.getElementById("eqTema").value = q.tema;
+      document.getElementById("eqTingkat").value = q.tingkat;
+      document.getElementById("eqPertanyaan").value = q.pertanyaan;
+      document.getElementById("eqA").value = q.opsi_a;
+      document.getElementById("eqB").value = q.opsi_b;
+      document.getElementById("eqC").value = q.opsi_c;
+      document.getElementById("eqD").value = q.opsi_d;
+      document.getElementById("eqKunci").value = q.kunci;
+      document.getElementById("eqPembahasan").value = q.pembahasan || "";
+      document.getElementById("editQModal").classList.add("open");
+    }
+    function closeEditQ() { document.getElementById("editQModal").classList.remove("open"); }
+    async function saveEditedQuestion() {
+      const id = document.getElementById("eqId").value;
+      await window.UXDB.updateQuestion(id, {
+        mapel: document.getElementById("eqMapel").value.trim(),
+        tema: document.getElementById("eqTema").value.trim(),
+        tingkat: document.getElementById("eqTingkat").value,
+        pertanyaan: document.getElementById("eqPertanyaan").value.trim(),
+        opsi_a: document.getElementById("eqA").value.trim(),
+        opsi_b: document.getElementById("eqB").value.trim(),
+        opsi_c: document.getElementById("eqC").value.trim(),
+        opsi_d: document.getElementById("eqD").value.trim(),
+        kunci: document.getElementById("eqKunci").value,
+        pembahasan: document.getElementById("eqPembahasan").value.trim()
+      });
+      closeEditQ();
+      renderPanel();
+    }
+
+    function generateQuestionForms() {
+      const count = Math.min(20, Math.max(1, Number(document.getElementById("bsCount").value || 1)));
+      const mapel = document.getElementById("bsMapel").value.trim() || "Desain UI/UX Figma";
+      const tema = document.getElementById("bsTema").value.trim() || "Umum";
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        html += `
+          <div class="card-white" style="background:#F8FAFC; padding:16px; margin-bottom:12px;">
+            <strong>Soal Baru #${i + 1}</strong>
+            <input class="lms-input dq-q" style="margin-top:8px;" placeholder="Tulis pertanyaan...">
+            <div class="grid-2" style="margin-top:8px;">
+              <input class="lms-input dq-a" placeholder="Opsi A">
+              <input class="lms-input dq-b" placeholder="Opsi B">
+              <input class="lms-input dq-c" placeholder="Opsi C">
+              <input class="lms-input dq-d" placeholder="Opsi D">
+            </div>
+            <div class="grid-3" style="margin-top:8px;">
+              <select class="lms-input dq-k"><option value="A">Kunci A</option><option value="B">Kunci B</option><option value="C">Kunci C</option><option value="D">Kunci D</option></select>
+              <select class="lms-input dq-t"><option value="MUDAH">MUDAH</option><option value="SEDANG" selected>SEDANG</option><option value="SULIT">SULIT</option></select>
+              <input class="lms-input dq-p" placeholder="Pembahasan singkat">
+            </div>
+          </div>
+        `;
+      }
+      html += `<button class="lms-btn" onclick="saveDraftQuestions('${mapel.replace(/'/g, "\\'")}', '${tema.replace(/'/g, "\\'")}')">Simpan Semua ke Supabase</button>`;
+      document.getElementById("draftFormsArea").innerHTML = html;
+    }
+
+    async function saveDraftQuestions(mapel, tema) {
+      const qs = [...document.querySelectorAll(".dq-q")].map((el, i) => ({
+        mapel,
+        tema,
+        pertanyaan: el.value.trim(),
+        opsi_a: document.querySelectorAll(".dq-a")[i].value.trim(),
+        opsi_b: document.querySelectorAll(".dq-b")[i].value.trim(),
+        opsi_c: document.querySelectorAll(".dq-c")[i].value.trim(),
+        opsi_d: document.querySelectorAll(".dq-d")[i].value.trim(),
+        kunci: document.querySelectorAll(".dq-k")[i].value,
+        tingkat: document.querySelectorAll(".dq-t")[i].value,
+        pembahasan: document.querySelectorAll(".dq-p")[i].value.trim()
+      })).filter(x => x.pertanyaan && x.opsi_a && x.opsi_b);
+
+      if (!qs.length) return alert("Isi minimal 1 soal lengkap beserta Opsi A dan B.");
+      await window.UXDB.addQuestions(qs);
+      renderPanel();
+    }
+
+    async function removeQuestion(id) {
+      await window.UXDB.deleteQuestion(id);
+      renderPanel();
+    }
+
+    function filterBankList() {
+      const q = document.getElementById("filterSoal").value.toLowerCase();
+      const fm = document.getElementById("filterMapel").value;
+      const ft = document.getElementById("filterTema").value;
+      document.querySelectorAll(".bank-item").forEach(el => {
+        const ok = el.dataset.text.includes(q) && (!fm || el.dataset.mapel === fm) && (!ft || el.dataset.tema === ft);
+        el.style.display = ok ? "block" : "none";
+      });
+    }
+
+    async function renderCbtGuru(box) {
+      const questions = await window.UXDB.getQuestions();
+      const exams = await window.UXDB.getExams();
+      box.innerHTML = `
+        <span class="badge">DASHBOARD GURU · 07 CBT (SEB)</span>
+        <h1 style="margin:6px 0 18px;">Buat Ujian CBT Baru</h1>
+
+        <div class="card-white">
+          <div class="grid-2">
+            <div><label style="font-size:12px; font-weight:700;">Judul Ujian *</label><input id="cbtJudul" class="lms-input" placeholder="Contoh: UAS Desain Antarmuka Figma"></div>
+            <div><label style="font-size:12px; font-weight:700;">Mata Pelajaran *</label><input id="cbtMapel" class="lms-input" value="Desain UI/UX Figma"></div>
+          </div>
+          <div class="grid-4" style="margin-top:12px;">
+            <div><label style="font-size:12px; font-weight:700;">Jadwal Mulai</label><input id="cbtMulai" class="lms-input" type="datetime-local"></div>
+            <div><label style="font-size:12px; font-weight:700;">Jadwal Selesai</label><input id="cbtSelesai" class="lms-input" type="datetime-local"></div>
+            <div><label style="font-size:12px; font-weight:700;">Durasi (menit) *</label><input id="cbtDurasi" class="lms-input" type="number" value="60"></div>
+            <div><label style="font-size:12px; font-weight:700;">Batas Lulus (KKM) *</label><input id="cbtKkm" class="lms-input" type="number" value="75"></div>
+          </div>
+          <div class="grid-3" style="margin-top:12px;">
+            <div><label style="font-size:12px; font-weight:700;">Jumlah Soal Ditampilkan *</label><input id="cbtJml" class="lms-input" type="number" value="5"></div>
+            <div><label style="font-size:12px; font-weight:700;">Token Ujian *</label><input id="cbtToken" class="lms-input" value="RANGGA2026"></div>
+            <div><label style="font-size:12px; font-weight:700;">SEB Browser Exam Key</label><input id="cbtSeb" class="lms-input" placeholder="Otomatis jika dikosongkan"></div>
+          </div>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:13px;">
+            <label><input type="checkbox" id="cbtAcakSoal" checked> Acak Urutan Soal</label>
+            <label><input type="checkbox" id="cbtAcakOpsi" checked> Acak Pilihan Jawaban</label>
+            <label><input type="checkbox" id="cbtTampilHasil" checked> Tampilkan Hasil ke Siswa</label>
+            <label><input type="checkbox" id="cbtWajibSeb"> Wajib Safe Exam Browser (SEB)</label>
+          </div>
+          <div style="margin-top:12px;">
+            <label style="font-size:12px; font-weight:700;">Petunjuk Ujian</label>
+            <textarea id="cbtPetunjuk" class="lms-input" rows="2" placeholder="Petunjuk pelaksanaan ujian..."></textarea>
+          </div>
+          <div style="margin-top:12px; max-height:180px; overflow:auto; border:1px solid #E2E8F0; border-radius:10px; padding:10px;">
+            <strong style="font-size:12px;">Ambil Soal dari Bank Soal (${questions.length} tersedia)</strong>
+            ${questions.map(q => `
+              <label style="display:block; font-size:13px; margin-top:6px;">
+                <input type="checkbox" class="cbt-q-check" value="${q.id}" checked> [${q.tema}] ${q.pertanyaan}
+              </label>
+            `).join("")}
+          </div>
+          <button class="lms-btn" style="margin-top:14px;" onclick="saveCbtExam()">Simpan Ujian CBT</button>
+        </div>
+
+        <div class="card-white">
+          <h3 style="margin-top:0;">Daftar Ujian CBT (${exams.length})</h3>
+          ${exams.map(ex => `
+            <div class="card-white" style="padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong>${ex.judul}</strong> · <span class="badge">Token: ${ex.token}</span> · <span style="font-size:12px; color:#64748B;">${ex.durasi} menit · KKM ${ex.kkm}</span>
+              </div>
+              <button class="lms-btn-danger" onclick="removeExam('${ex.id}')">Hapus</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    async function removeExam(id) {
+      await window.UXDB.deleteExam(id);
+      renderPanel();
+    }
+
+    async function renderCbtSiswa(box) {
+      const exams = await window.UXDB.getExams();
+      box.innerHTML = `
+        <span class="badge">UJIAN SISWA · 06 CBT</span>
+        <h1 style="margin:6px 0 8px;">Ujian CBT Tersedia</h1>
+        <p style="color:#64748B; margin-top:0;">Masukkan Token Ujian yang diberikan oleh guru untuk memulai ujian.</p>
+
+        <div class="card-white">
+          ${exams.length === 0
+            ? `<p style="color:#64748B; margin:0;">Belum ada ujian CBT yang dibuka oleh guru. Kamu bisa mengerjakan <a href="../asesmen.html" style="color:#0284C7; font-weight:700;">Evaluasi 10 Soal</a> terlebih dahulu.</p>`
+            : exams.map(ex => `
+              <div class="card-white" style="padding:18px; margin-bottom:12px; background:#F8FAFC;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                  <div>
+                    <span class="badge">${ex.mapel}</span>
+                    <h3 style="margin:6px 0 4px;">${ex.judul}</h3>
+                    <div style="font-size:12px; color:#64748B;">Durasi: ${ex.durasi} menit · KKM: ${ex.kkm} · ${ex.jumlah_soal} Soal</div>
+                  </div>
+                  <div style="display:flex; gap:8px; align-items:center;">
+                    <input class="lms-input" id="tok-${ex.id}" style="width:140px;" placeholder="Token Ujian">
+                    <button class="lms-btn" onclick="startStudentCbt('${ex.id}')">Mulai Ujian →</button>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+        </div>
+        <div id="studentExamRunner"></div>
+      `;
+    }
+
+    async function startStudentCbt(examId) {
+      const exams = await window.UXDB.getExams();
+      const exam = exams.find(e => e.id === examId);
+      const entered = (document.getElementById(`tok-${examId}`).value || "").trim();
+      if (!exam || entered !== exam.token) {
+        return alert("Token ujian salah atau tidak sesuai!");
+      }
+      const allQs = await window.UXDB.getQuestions();
+      const examQs = (exam.soal_ids && exam.soal_ids.length)
+        ? allQs.filter(q => exam.soal_ids.includes(q.id))
+        : allQs;
+
+      if (!examQs.length) return alert("Belum ada soal pada ujian ini.");
+
+      document.getElementById("studentExamRunner").innerHTML = `
+        <div class="card-white">
+          <span class="badge">SEDANG MENGERJAKAN: ${exam.judul}</span>
+          <p style="font-size:13px; color:#64748B;">${exam.petunjuk || "Pilih jawaban yang paling tepat."}</p>
+          ${examQs.map((q, idx) => `
+            <div style="padding:14px 0; border-top:1px solid #E2E8F0;">
+              <strong>${idx + 1}. ${q.pertanyaan}</strong>
+              <div style="margin-top:8px; display:grid; gap:6px; font-size:13px;">
+                <label><input type="radio" name="ans-${idx}" value="A"> A. ${q.opsi_a}</label>
+                <label><input type="radio" name="ans-${idx}" value="B"> B. ${q.opsi_b}</label>
+                <label><input type="radio" name="ans-${idx}" value="C"> C. ${q.opsi_c}</label>
+                <label><input type="radio" name="ans-${idx}" value="D"> D. ${q.opsi_d}</label>
+              </div>
+            </div>
+          `).join("")}
+          <button class="lms-btn" style="margin-top:12px;" onclick='submitStudentCbt(${JSON.stringify(examQs.map(q => q.kunci))}, ${exam.kkm})'>Kumpulkan Jawaban ✓</button>
+        </div>
+      `;
+    }
+
+    async function submitStudentCbt(keys, kkm) {
+      let correct = 0;
+      keys.forEach((k, idx) => {
+        const picked = document.querySelector(`input[name="ans-${idx}"]:checked`);
+        if (picked && picked.value === k) correct++;
+      });
+      const score = Math.round((correct / keys.length) * 100);
+      await window.UXDB.saveEvaluation(sessionUser.username, score, 100);
+      document.getElementById("studentExamRunner").innerHTML = `
+        <div class="card-white" style="text-align:center;">
+          <h2>${score >= kkm ? "🎉 Lulus KKM!" : "📘 Perlu Belajar Lagi"}</h2>
+          <p style="font-size:18px; font-weight:700;">Skor Akhir Kamu: ${score} / 100 (Benar ${correct} dari ${keys.length})</p>
+        </div>
+      `;
+    }
+
+    async function saveCbtExam() {
+      const judul = document.getElementById("cbtJudul").value.trim();
+      if (!judul) return alert("Isi Judul Ujian terlebih dahulu.");
+      const soal_ids = [...document.querySelectorAll(".cbt-q-check:checked")].map(c => c.value);
+      await window.UXDB.createExam({
+        judul,
+        mapel: document.getElementById("cbtMapel").value.trim(),
+        jadwal_mulai: document.getElementById("cbtMulai").value,
+        jadwal_selesai: document.getElementById("cbtSelesai").value,
+        durasi: Number(document.getElementById("cbtDurasi").value || 60),
+        kkm: Number(document.getElementById("cbtKkm").value || 75),
+        jumlah_soal: Number(document.getElementById("cbtJml").value || soal_ids.length),
+        token: document.getElementById("cbtToken").value.trim() || "RANGGA2026",
+        seb_key: document.getElementById("cbtSeb").value.trim(),
+        acak_soal: document.getElementById("cbtAcakSoal").checked,
+        acak_opsi: document.getElementById("cbtAcakOpsi").checked,
+        tampil_hasil: document.getElementById("cbtTampilHasil").checked,
+        wajib_seb: document.getElementById("cbtWajibSeb").checked,
+        petunjuk: document.getElementById("cbtPetunjuk").value.trim(),
+        soal_ids
+      });
+      renderPanel();
+    }
+
+    openPanel(currentPanel);
+  </script>
+</body>
+</html>

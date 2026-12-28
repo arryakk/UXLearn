@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sumber Belajar Digital — Putu Rangga Raditya Putra</title>
+  <link rel="stylesheet" href="css/portfolio.css">
+  <style>
+    .video-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #020617;
+    }
+    .playlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .lesson-pill {
+      text-align: left;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .lesson-pill.active, .lesson-pill:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span> Raditya.</a>
+      <div class="nav-menu">
+        <a href="index.html#about">Tentang</a>
+        <a href="index.html#karya">Karya</a>
+        <a href="index.html#kontak">Kontak</a>
+      </div>
+      <a class="nav-cta" href="kelasdigital/index.html">Kelas Digital →</a>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top:42px; padding-bottom:64px;">
+    <a href="index.html" style="color:var(--muted); font-size:13px; font-weight:700;">← KEMBALI KE BERANDA</a>
+
+    <div style="margin: 22px 0 34px;">
+      <span class="section-label">Materi Pembelajaran</span>
+      <h1 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(34px,5vw,54px); margin:0 0 12px;">
+        SUMBER BELAJAR <span style="color:var(--accent);">DIGITAL</span>
+      </h1>
+      <p style="color:var(--muted); max-width:620px; margin:0;">
+        Kumpulan video pembelajaran UI/UX berbasis YouTube yang dapat ditonton langsung di halaman ini atau dibuka di YouTube sesuai materi pilihanmu.
+      </p>
+    </div>
+
+    <section class="video-shell">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <span class="section-label" style="margin-bottom:4px;">Video Pembelajaran</span>
+          <h2 id="vTitle" style="margin:0; font-family:'Space Grotesk',sans-serif; font-size:22px;">1. Pengenalan UI/UX Design</h2>
+        </div>
+        <a id="vYtLink" class="btn-glass" href="https://www.youtube.com/watch?v=cF8-NdY7XgY" target="_blank" rel="noopener noreferrer">
+          Tonton di YouTube ↗
+        </a>
+      </div>
+
+      <iframe id="vPlayer" class="video-frame" src="https://www.youtube.com/embed/cF8-NdY7XgY" title="Video Pembelajaran UI/UX" allowfullscreen></iframe>
+      <p id="vDesc" style="color:var(--muted); font-size:14px; margin:14px 0 0;">Memahami perbedaan mendasar antara User Interface (UI) dan User Experience (UX).</p>
+
+      <div class="playlist-grid" id="playlistGrid"></div>
+    </section>
+
+    <section style="margin-top:42px;">
+      <span class="section-label">Jelajahi Juga</span>
+      <div class="hub-grid hub-grid-3">
+        <a class="hub-card" href="games.html">
+          <div class="hub-top"><span>🎮</span><span>→</span></div>
+          <div><h3>Game Interaktif</h3><p>Pilih Game 2D UI/UX atau Memory Match Figma.</p></div>
+        </a>
+        <a class="hub-card" href="index.html#karya">
+          <div class="hub-top"><span>📱</span><span>→</span></div>
+          <div><h3>Lihat Karya</h3><p>Mobile App EduClass &amp; NexaPos.</p></div>
+        </a>
+        <a class="hub-card" href="index.html#kontak">
+          <div class="hub-top"><span>✉️</span><span>→</span></div>
+          <div><h3>Hubungi Saya</h3><p>Kirim pesan atau kolaborasi.</p></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Putu Rangga Raditya Putra (2455011007) · TRPL Undiksha</footer>
+
+  <script>
+    const lessons = [
+      { id: "cF8-NdY7XgY", tag: "Dasar UI/UX", title: "1. Pengenalan UI/UX Design", desc: "Memahami perbedaan mendasar antara User Interface (UI) dan User Experience (UX)." },
+      { id: "e_v-kF5G0-g", tag: "Dasar UI/UX", title: "2. Prinsip Desain Digital", desc: "Mengenal prinsip kejelasan, hierarki visual, dan konsistensi desain." },
+      { id: "Fp6CVJIi3Io", tag: "UX Design", title: "3. User Research", desc: "Cara menggali kebutuhan dan permasalahan nyata dari pengguna." },
+      { id: "qYyYqCKAOz8", tag: "UX Design", title: "4. User Persona", desc: "Membuat representasi profil target pengguna berdasarkan hasil riset." },
+      { id: "uboGmQN21-8", tag: "UI Design", title: "5. Warna & Tipografi", desc: "Memilih kombinasi warna kontras dan huruf yang mudah dibaca." },
+      { id: "fYlPQlJ1D5A", tag: "UI Design", title: "6. Layout & Wireframe", desc: "Menyusun kerangka tata letak antarmuka di Figma." },
+      { id: "ZSAjTds-UEE", tag: "UI Design", title: "7. Prototype Interaktif", desc: "Menghubungkan antar frame agar simulasi aplikasi bisa diklik." },
+      { id: "s85r3DUaa7k", tag: "UX Design", title: "8. Usability Testing", desc: "Menguji kemudahan penggunaan desain kepada calon pengguna." }
+    ];
+
+    const grid = document.getElementById("playlistGrid");
+    function selectLesson(idx) {
+      const item = lessons[idx];
+      document.getElementById("vTitle").textContent = item.title;
+      document.getElementById("vDesc").textContent = item.desc;
+      document.getElementById("vPlayer").src = `https://www.youtube.com/embed/${item.id}`;
+      document.getElementById("vYtLink").href = `https://www.youtube.com/watch?v=${item.id}`;
+      document.querySelectorAll(".lesson-pill").forEach((el, i) => el.classList.toggle("active", i === idx));
+    }
+
+    lessons.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "lesson-pill" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<div style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:4px;">${item.tag.toUpperCase()}</div><div style="font-weight:700; font-size:14px;">${item.title}</div>`;
+      btn.onclick = () => selectLesson(idx);
+      grid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>

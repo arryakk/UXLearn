@@ -3,131 +3,347 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UXLearn - Belajar UI/UX Sambil Bermain!</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/kids-theme.css">
-  <style>
-    .play-hub {
-      max-width: 1050px;
-      margin: 40px auto 70px;
-      padding: 0 20px;
-      text-align: center;
-    }
-    .grid-3-arena {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 32px;
-      text-align: left;
-    }
-    @media (max-width: 850px) {
-      .grid-3-arena { grid-template-columns: 1fr; }
-    }
-    .hub-card {
-      background: #FFFFFF;
-      border: 3px solid var(--navy);
-      border-radius: 28px;
-      padding: 26px;
-      box-shadow: 8px 8px 0px var(--navy);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-    }
-    .hub-card:hover {
-      transform: translateY(-8px) rotate(-1deg);
-      box-shadow: 12px 12px 0px var(--navy);
-    }
-    .hub-icon {
-      width: 68px;
-      height: 68px;
-      border: 3px solid var(--navy);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      margin-bottom: 16px;
-      box-shadow: 4px 4px 0px var(--navy);
-    }
-  </style>
+  <title>Putu Rangga Raditya Putra — UI/UX Designer &amp; Mobile/Web Developer</title>
+  <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
-  <nav class="navbar">
-    <a class="logo" href="index.html">UX<span>Learn.</span> 🎨</a>
-    <div class="nav-links">
-      <a href="index.html">🏠 Home</a>
-      <a href="materi.html">📚 Materi</a>
-      <a href="game.html">🎮 Mini Game 2D</a>
-      <a href="asesmen.html">📝 Asesmen</a>
-    </div>
-    <div class="nav-actions">
-      <a class="btn btn-primary" href="materi.html">Mulai Belajar! 🚀</a>
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">Raditya.</div>
+    <div class="preloader-track"><div class="preloader-fill"></div></div>
+  </div>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span> Raditya.</a>
+      <div class="nav-menu">
+        <a href="#about">Tentang</a>
+        <a href="#ekosistem">Ekosistem Belajar</a>
+        <a href="#karya">Karya</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <a class="nav-cta" href="kelasdigital/index.html">Kelas Digital →</a>
     </div>
   </nav>
 
-  <main class="play-hub">
-    <span class="eyebrow">✨ DUNIA BELAJAR & BERMAIN UI/UX</span>
-    <h1 style="font-size: 38px; margin: 14px 0 10px;">Belajar Desain Jadi <span>Super Seru!</span> 🦊</h1>
-    <p style="max-width: 620px; margin: 0 auto; font-size: 16px; font-weight: 600; color: #475569;">
-      Baca misi rahasianya, mainkan mini game tebak desain, lalu uji pemahamanmu lewat Asesmen 10 soal!
-    </p>
-
-    <div class="grid-3-arena">
-      <!-- KARTU 1: MATERI BELAJAR -->
-      <div class="hub-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="hub-icon" style="background: var(--blue);">📚</div>
-            <span class="status-pill">8 Misi</span>
-          </div>
-          <h2 style="margin: 0 0 10px; font-size: 22px;">Materi Belajar Seru</h2>
-          <p style="font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 24px;">
-            Pelajari rahasia warna, bentuk tombol, dan cara bikin aplikasi gampang dipakai lewat cerita bergambar.
-          </p>
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div>
+        <span class="pill-badge">✨ NIM 2455011007 · TRPL Undiksha</span>
+        <h1><span class="grad-text">Putu Rangga Raditya Putra</span></h1>
+        <p class="hero-sub">
+          <b>UI/UX Designer &amp; Mobile/Web Developer</b> — Mahasiswa TRPL Undiksha, Bali. Merancang antarmuka digital yang bersih, fungsional, dan menyenangkan untuk digunakan.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary-glow" href="#karya">Lihat Karya Mobile App ↓</a>
+          <a class="btn-glass" href="kelasdigital/index.html">Masuk Kelas Digital</a>
+          <a class="btn-glass" href="#kontak">Kontak Saya</a>
         </div>
-        <a href="materi.html" class="btn btn-primary" style="text-align:center; padding:13px; font-size:15px;">
-          Baca Materi 📖
-        </a>
       </div>
 
-      <!-- KARTU 2: MINI GAME -->
-      <div class="hub-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="hub-icon" style="background: var(--pink);">🎮</div>
-            <span class="status-pill">Asik!</span>
+      <div class="profile-card">
+        <div style="display:flex; align-items:center; gap:18px;">
+          <img src="assets/rangga.png" alt="Putu Rangga Raditya Putra" style="width:92px; height:112px; object-fit:cover; border-radius:20px; border:2px solid var(--border-strong); box-shadow:0 10px 25px rgba(0,0,0,0.35);">
+          <div>
+            <h3 style="margin:0 0 4px; font-size:20px;">Putu Rangga Raditya Putra</h3>
+            <p style="margin:0 0 6px; font-size:13px; color:var(--muted);">NIM 2455011007 · TRPL Undiksha, Bali</p>
+            <a href="https://github.com/ranggaraditya377" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--accent);">🐙 github.com/ranggaraditya377 ↗</a>
           </div>
-          <h2 style="margin: 0 0 10px; font-size: 22px;">Mini Game 2D UI/UX</h2>
-          <p style="font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 24px;">
-            Kendalikan rubah 2D untuk mengumpulkan elemen UI/UX terbaik dan menghindari bug desain!
+        </div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini">
+            <strong>2+ Apps</strong>
+            <span>Mobile App Showcase</span>
+          </div>
+          <div class="stat-mini">
+            <strong>LMS + CBT</strong>
+            <span>Terintegrasi Supabase</span>
+          </div>
+          <div class="stat-mini">
+            <strong>8 Modul</strong>
+            <span>Sumber Belajar UI/UX</span>
+          </div>
+          <div class="stat-mini">
+            <strong>2D Game</strong>
+            <span>Game Edukasi Interaktif</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & TECH STACK -->
+    <section class="section">
+      <div class="about-bento">
+        <div class="about-story-card">
+          <span class="section-label">Profil &amp; Fokus</span>
+          <h2 class="section-title" style="margin-bottom:14px;">Merancang Antarmuka &amp; <span style="color:var(--accent-2);">Aplikasi Nyata</span></h2>
+          <p style="color:var(--muted); margin:0 0 12px;">
+            Saya mahasiswa Teknologi Rekayasa Perangkat Lunak (TRPL) Undiksha, Bali. Fokus utama saya adalah merancang tampilan antarmuka yang ramah pengguna di Figma lalu membangunnya menjadi aplikasi web dan mobile yang siap pakai.
+          </p>
+          <p style="color:var(--muted); margin:0;">
+            Semua karya di halaman ini—mulai dari EduClass, NexaPos, hingga platform Kelas Digital—dibangun menggunakan stack teknologi yang benar-benar saya pelajari dan gunakan sehari-hari.
           </p>
         </div>
-        <a href="game.html" class="btn btn-primary" style="background: var(--pink) !important; text-align:center; padding:13px; font-size:15px;">
-          Main Game 2D 🕹️
-        </a>
+
+        <div class="about-stack-card">
+          <span class="section-label">Teknologi yang Digunakan</span>
+          <div class="stack-pills">
+            <div class="stack-pill"><span class="ico">🌐</span><div><strong>HTML5 &amp; CSS3</strong><small>Struktur &amp; Styling Modern</small></div></div>
+            <div class="stack-pill"><span class="ico">⚡</span><div><strong>JavaScript</strong><small>Logika Interaktif &amp; Game 2D</small></div></div>
+            <div class="stack-pill"><span class="ico">📱</span><div><strong>Flutter</strong><small>Pengembangan Mobile App</small></div></div>
+            <div class="stack-pill"><span class="ico">🎨</span><div><strong>Figma</strong><small>Wireframe, UI &amp; Prototype</small></div></div>
+            <div class="stack-pill"><span class="ico">🗄️</span><div><strong>Supabase</strong><small>Database Cloud &amp; Auth</small></div></div>
+            <div class="stack-pill"><span class="ico">🐙</span><div><strong>Git &amp; GitHub</strong><small>Version Control &amp; Kolaborasi</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 FEATURE HUB -->
+    <section class="section" id="ekosistem">
+      <div class="section-head">
+        <div>
+          <span class="section-label">Ekosistem Pembelajaran</span>
+          <h2 class="section-title">Jelajahi Fitur Utama</h2>
+        </div>
       </div>
 
-      <!-- KARTU 3: ASESMEN 10 SOAL -->
-      <div class="hub-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="hub-icon" style="background: var(--green);">📝</div>
-            <span class="status-pill">10 Soal</span>
+      <div class="hub-grid">
+        <a class="hub-card" href="sumberbelajar.html">
+          <div class="hub-top"><span>📚</span><span>→</span></div>
+          <div>
+            <h3>Sumber Belajar Digital</h3>
+            <p>Kumpulan video pembelajaran UI/UX pilihan langsung dari YouTube.</p>
           </div>
-          <h2 style="margin: 0 0 10px; font-size: 22px;">Asesmen UI/UX</h2>
-          <p style="font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 24px;">
-            Uji pemahamanmu tentang materi UI/UX lewat 10 soal pilihan ganda seru dan lihat skor akhirmu!
-          </p>
-        </div>
-        <a href="asesmen.html" class="btn btn-primary" style="background: var(--green) !important; text-align:center; padding:13px; font-size:15px;">
-          Mulai Asesmen 📝
+        </a>
+
+        <a class="hub-card" href="#" onclick="openGameWithAuth(event)">
+          <div class="hub-top"><span>🎮</span><span>→</span></div>
+          <div>
+            <h3>Game Interaktif</h3>
+            <p>Login Siswa untuk main Game 2D UI/UX &amp; Memory Match Figma.</p>
+          </div>
+        </a>
+
+        <a class="hub-card" href="kelasdigital/index.html">
+          <div class="hub-top"><span>🏫</span><span>→</span></div>
+          <div>
+            <h3>Kelas Digital</h3>
+            <p>Portal LMS Siswa &amp; Guru lengkap dengan materi &amp; evaluasi.</p>
+          </div>
+        </a>
+
+        <a class="hub-card" href="kelasdigital/lms.html?panel=guru-bank-soal">
+          <div class="hub-top"><span>📝</span><span>→</span></div>
+          <div>
+            <h3>Bank Soal &amp; CBT</h3>
+            <p>Kelola Bank Soal dan buat ujian CBT (SEB) berbasis Supabase.</p>
+          </div>
         </a>
       </div>
-    </div>
+    </section>
+
+    <!-- BEBERAPA PROJECT (MOBILE APPS: EDUCLASS & NEXAPOS) -->
+    <section class="section" id="karya">
+      <div class="section-head">
+        <div>
+          <span class="section-label">Karya Pilihan</span>
+          <h2 class="section-title">Beberapa Project Mobile App</h2>
+        </div>
+        <p style="color:var(--muted); margin:0; font-size:14px;">Aplikasi mobile yang pernah dirancang &amp; dikembangkan</p>
+      </div>
+
+      <div class="project-list">
+        <!-- EDUCLASS -->
+        <article class="project-card">
+          <div>
+            <span class="section-label">Mobile App · Portal Akademik</span>
+            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:30px; margin:0 0 12px;">EDUCLASS</h3>
+            <p style="color:var(--muted); margin:0 0 12px;">
+              Aplikasi mobile portal akademik untuk mahasiswa dan dosen dengan tampilan bersih dan terstruktur. Dilengkapi Quote Motivasi harian, ringkasan status kelas, serta Menu Akademik (Jadwal, Presensi, Materi, Forum, Rekap Nilai, Tim &amp; Info).
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Mobile App</span>
+              <span class="project-tag">Flutter</span>
+              <span class="project-tag">Supabase</span>
+              <span class="project-tag">UI/UX Design</span>
+            </div>
+            <button class="btn-glass" onclick="openProjectModal('educlass')">Lihat Detail Project →</button>
+          </div>
+          <div class="phone-showcase">
+            <div class="phone-frame">
+              <img src="assets/educlass.png" alt="Tampilan Aplikasi Mobile EduClass">
+            </div>
+          </div>
+        </article>
+
+        <!-- NEXAPOS -->
+        <article class="project-card">
+          <div>
+            <span class="section-label">Mobile App · Smart POS &amp; Keuangan</span>
+            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:30px; margin:0 0 12px;">NEXAPOS</h3>
+            <p style="color:var(--muted); margin:0 0 12px;">
+              Solusi kasir digital, manajemen stok, pencatatan keuangan, dan chat pelanggan dalam satu aplikasi mobile. Mendukung multi-peran (Owner, Admin, Kasir, Driver, PJ, dan Pelanggan) serta pendaftaran toko &amp; pelanggan baru.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Mobile App</span>
+              <span class="project-tag">Flutter</span>
+              <span class="project-tag">Supabase</span>
+              <span class="project-tag">Tim TRPL-24 Undiksha</span>
+            </div>
+            <button class="btn-glass" onclick="openProjectModal('nexapos')">Lihat Detail Project →</button>
+          </div>
+          <div class="phone-showcase">
+            <div class="phone-frame">
+              <img src="assets/nexapos.png" alt="Tampilan Aplikasi Mobile NexaPos">
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section" id="kontak">
+      <div class="contact-grid">
+        <div>
+          <span class="section-label">Terhubung</span>
+          <h2 class="section-title" style="font-size:clamp(34px,5vw,50px); line-height:1.05;">
+            BEBERAPA KONTAK <span style="color:var(--muted);">SAYA.</span>
+          </h2>
+          <div class="contact-links">
+            <a class="contact-link-item" href="https://instagram.com/lah_tra_" target="_blank" rel="noopener noreferrer">
+              <span>INSTAGRAM (@lah_tra_)</span><span>↗</span>
+            </a>
+            <a class="contact-link-item" href="https://www.tiktok.com/@ranggaraditya377" target="_blank" rel="noopener noreferrer">
+              <span>TIKTOK (@ranggaraditya377)</span><span>↗</span>
+            </a>
+            <a class="contact-link-item" href="https://wa.me/6282144942827" target="_blank" rel="noopener noreferrer">
+              <span>WHATSAPP (0821-4494-2827)</span><span>↗</span>
+            </a>
+            <a class="contact-link-item" href="https://github.com/ranggaraditya377" target="_blank" rel="noopener noreferrer">
+              <span>GITHUB (ranggaraditya377)</span><span>↗</span>
+            </a>
+            <a class="contact-link-item" href="mailto:radityaputu626@gmail.com">
+              <span>EMAIL (radityaputu626@gmail.com)</span><span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-box">
+          <h3 style="margin:0 0 6px; font-family:'Space Grotesk',sans-serif;">Kirim Pesan Cepat</h3>
+          <p style="margin:0 0 18px; font-size:13px; color:var(--muted);">Pesan akan langsung diarahkan ke WhatsApp (082144942827).</p>
+          <form id="contactForm">
+            <label class="field-label">Nama</label>
+            <input class="field-input" id="cName" type="text" placeholder="Nama lengkap kamu" required>
+            <label class="field-label">Email</label>
+            <input class="field-input" id="cEmail" type="email" placeholder="email@contoh.com" required>
+            <label class="field-label">Pesan</label>
+            <textarea class="field-input" id="cMsg" rows="4" placeholder="Tulis pesan atau ajakan kolaborasi..." required></textarea>
+            <button class="btn-primary-glow" type="submit" style="width:100%; justify-content:center;">Kirim via WhatsApp 💬</button>
+            <p id="cStatus" style="margin:12px 0 0; font-size:13px; font-weight:600; color:var(--accent-2);"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>© 2026 UXLearn. Tempat Belajar UI/UX Paling Seru! 🦊✨</footer>
-  <script src="js/main.js"></script>
+  <footer class="site-footer">
+    © 2026 Putu Rangga Raditya Putra (2455011007) · TRPL Undiksha
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="projectModal" onclick="if(event.target===this) closeProjectModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <span class="section-label" id="mLabel" style="margin:0;">MOBILE APP</span>
+        <button class="btn-glass" style="padding:6px 12px;" onclick="closeProjectModal()">✕</button>
+      </div>
+      <h2 id="mTitle" style="font-family:'Space Grotesk',sans-serif; margin:0 0 10px;"></h2>
+      <p id="mDesc" style="color:var(--muted); margin:0 0 16px;"></p>
+      <ul id="mFeatures" style="color:var(--text); padding-left:18px; margin:0 0 20px; font-size:14px;"></ul>
+      <div style="text-align:right;">
+        <button class="btn-primary-glow" onclick="closeProjectModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script>
+    const projectDetails = {
+      educlass: {
+        label: "MOBILE APP · PORTAL AKADEMIK",
+        title: "EduClass",
+        desc: "Aplikasi mobile manajemen kelas digital untuk mahasiswa dan dosen dengan navigasi cepat dan tampilan bersih.",
+        features: [
+          "Quote Motivasi Harian & Ringkasan Status Kelas (Kelas Saya, Menunggu, Selesai)",
+          "Menu Akademik lengkap: Jadwal, Presensi, Materi, Forum, Rekap Nilai, dan Tim & Info",
+          "Fitur Gabung Kelas Baru dan navigasi bawah (Beranda, Kelas Saya, Notifikasi, Profil)"
+        ]
+      },
+      nexapos: {
+        label: "MOBILE APP · KASIR DIGITAL & STOK",
+        title: "NexaPos (Tim TRPL-24 Undiksha · v2.0.0)",
+        desc: "Solusi kasir digital terpadu untuk mengelola transaksi penjualan, stok barang, laporan keuangan, dan komunikasi dengan pelanggan.",
+        features: [
+          "Multi-role login: Owner, Admin, Kasir, Driver, PJ, dan Pelanggan",
+          "Pendaftaran Toko Baru (untuk Pemilik/Owner) dan Pendaftaran Pelanggan",
+          "Katalog toko dan fitur chat langsung antara pelanggan dengan kasir"
+        ]
+      }
+    };
+
+    function openProjectModal(key) {
+      const p = projectDetails[key];
+      document.getElementById("mLabel").textContent = p.label;
+      document.getElementById("mTitle").textContent = p.title;
+      document.getElementById("mDesc").textContent = p.desc;
+      document.getElementById("mFeatures").innerHTML = p.features.map(f => `<li style="margin-bottom:6px;">${f}</li>`).join("");
+      document.getElementById("projectModal").classList.add("open");
+    }
+
+    function closeProjectModal() {
+      document.getElementById("projectModal").classList.remove("open");
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const msg = document.getElementById("cMsg").value.trim();
+      const text = encodeURIComponent(`Halo Putu Rangga, saya ${name} (${email}).\n\n${msg}`);
+      window.open(`https://wa.me/6282144942827?text=${text}`, "_blank", "noopener,noreferrer");
+      document.getElementById("cStatus").textContent = "✅ Mengarahkan ke WhatsApp...";
+      e.target.reset();
+    });
+
+    function openGameWithAuth(e) {
+      e.preventDefault();
+      const user = localStorage.getItem("ux_session_user");
+      if (!user) {
+        location.href = "kelasdigital/index.html?next=games";
+      } else {
+        location.href = "games.html";
+      }
+    }
+
+    // Loading splash & scroll reveal animations
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("preloader")?.classList.add("hide");
+      }, 650);
+    });
+
+    const revealTargets = document.querySelectorAll(".section, .hub-card, .project-card, .stack-pill");
+    revealTargets.forEach(el => el.classList.add("reveal"));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(el => io.observe(el));
+  </script>
 </body>
 </html>

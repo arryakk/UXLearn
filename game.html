@@ -6,6 +6,11 @@
   <title>Mini Game 2D UI/UX - UXLearn</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/kids-theme.css">
+  <script>
+    if (!localStorage.getItem("ux_session_user")) {
+      location.replace("kelasdigital/index.html?next=game");
+    }
+  </script>
   <style>
     .game-container { max-width: 900px; margin: 24px auto 60px; padding: 0 20px; }
     .hud-bar {
@@ -80,10 +85,10 @@
 </head>
 <body>
   <nav class="navbar">
-    <a class="logo" href="index.html">UX<span>Learn.</span> 🎨</a>
+    <a class="logo" href="index.html">Raditya. 🎨</a>
     <div class="nav-actions">
-      <a class="btn btn-light" href="index.html">← Menu Utama</a>
-      <a class="btn btn-primary" href="asesmen.html">📝 Asesmen 10 Soal</a>
+      <a class="btn btn-light" href="games.html">← Pilih Game Lain</a>
+      <a class="btn btn-primary" href="kelasdigital/lms.html?panel=game">Masuk LMS</a>
     </div>
   </nav>
 

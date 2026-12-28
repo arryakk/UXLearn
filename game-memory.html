@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game 2: Memory Match Figma - UXLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kids-theme.css">
+  <style>
+    .mem-wrap { max-width: 820px; margin: 28px auto 60px; padding: 0 20px; }
+    .mem-hud {
+      background: var(--blue);
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 14px 22px;
+      box-shadow: 6px 6px 0px var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      font-weight: 800;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 640px) { .mem-grid { grid-template-columns: repeat(2, 1fr); } }
+    .mem-card {
+      height: 112px;
+      border: 3px solid var(--navy);
+      border-radius: 18px;
+      background: var(--purple);
+      box-shadow: 5px 5px 0px var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: transform 0.16s ease, background 0.16s ease;
+      user-select: none;
+    }
+    .mem-card:hover { transform: translateY(-3px); }
+    .mem-card.open { background: #FFFFFF; }
+    .mem-card.matched { background: #BBF7D0; cursor: default; }
+  </style>
+  <script>
+    if (!localStorage.getItem("ux_session_user")) {
+      location.replace("kelasdigital/index.html?next=game-memory");
+    }
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="index.html">Raditya. 🎨</a>
+    <div class="nav-actions">
+      <a class="btn btn-light" href="games.html">← Pilih Game Lain</a>
+      <a class="btn btn-primary" href="kelasdigital/lms.html?panel=game">Masuk LMS</a>
+    </div>
+  </nav>
+
+  <main class="mem-wrap">
+    <div class="mem-hud">
+      <span>🧩 GAME 2: MEMORY MATCH SHORTCUT FIGMA</span>
+      <span>Pasangan: <b id="pairCount">0</b>/6 | Langkah: <b id="moveCount">0</b></span>
+    </div>
+
+    <div class="mem-grid" id="memGrid"></div>
+    <div style="text-align:center; margin-top:22px;">
+      <button class="btn btn-primary" onclick="initMemory()">🔄 Acak Ulang Kartu</button>
+    </div>
+  </main>
+
+  <script>
+    const pairs = [
+      { id: 1, text: "Shift + A", match: "Auto Layout" },
+      { id: 2, text: "F", match: "Frame Tool" },
+      { id: 3, text: "R", match: "Rectangle" },
+      { id: 4, text: "T", match: "Text Tool" },
+      { id: 5, text: "Ctrl + G", match: "Group Layer" },
+      { id: 6, text: "Ctrl + D", match: "Duplicate" }
+    ];
+
+    let cards = [];
+    let opened = [];
+    let matchedPairs = 0;
+    let moves = 0;
+    let lock = false;
+
+    function initMemory() {
+      cards = [];
+      pairs.forEach(p => {
+        cards.push({ pid: p.id, label: "⌨️ " + p.text });
+        cards.push({ pid: p.id, label: "🎨 " + p.match });
+      });
+      cards.sort(() => Math.random() - 0.5);
+      opened = [];
+      matchedPairs = 0;
+      moves = 0;
+      lock = false;
+      document.getElementById("pairCount").textContent = "0";
+      document.getElementById("moveCount").textContent = "0";
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("memGrid");
+      grid.innerHTML = "";
+      cards.forEach((c, idx) => {
+        const div = document.createElement("div");
+        div.className = "mem-card";
+        div.dataset.idx = idx;
+        div.textContent = "❓";
+        div.onclick = () => flipCard(idx, div);
+        grid.appendChild(div);
+      });
+    }
+
+    function flipCard(idx, el) {
+      if (lock || el.classList.contains("open") || el.classList.contains("matched")) return;
+      el.classList.add("open");
+      el.textContent = cards[idx].label;
+      opened.push({ idx, el });
+
+      if (opened.length === 2) {
+        moves++;
+        document.getElementById("moveCount").textContent = moves;
+        const [a, b] = opened;
+        if (cards[a.idx].pid === cards[b.idx].pid) {
+          a.el.classList.add("matched");
+          b.el.classList.add("matched");
+          matchedPairs++;
+          document.getElementById("pairCount").textContent = matchedPairs;
+          opened = [];
+          if (matchedPairs === pairs.length) {
+            setTimeout(() => alert(`🎉 Hebat! Semua 6 pasangan shortcut Figma selesai dalam ${moves} langkah!`), 250);
+          }
+        } else {
+          lock = true;
+          setTimeout(() => {
+            a.el.classList.remove("open");
+            b.el.classList.remove("open");
+            a.el.textContent = "❓";
+            b.el.textContent = "❓";
+            opened = [];
+            lock = false;
+          }, 700);
+        }
+      }
+    }
+
+    initMemory();
+  </script>
+</body>
+</html>

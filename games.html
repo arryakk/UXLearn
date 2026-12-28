@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilih Game Interaktif — Raditya.</title>
+  <link rel="stylesheet" href="css/portfolio.css">
+  <script>
+    if (!localStorage.getItem("ux_session_user")) {
+      location.replace("kelasdigital/index.html?next=games");
+    }
+  </script>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span> Raditya.</a>
+      <div class="nav-menu">
+        <a href="index.html#about">Tentang</a>
+        <a href="sumberbelajar.html">Sumber Belajar</a>
+        <a href="index.html#karya">Karya</a>
+      </div>
+      <a class="nav-cta" href="kelasdigital/lms.html?panel=game">Masuk LMS →</a>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top:46px; padding-bottom:70px;">
+    <a href="index.html" style="color:var(--muted); font-size:13px; font-weight:700;">← KEMBALI KE BERANDA</a>
+
+    <div style="margin:22px 0 34px;">
+      <span class="section-label">Arcade Edukasi UI/UX</span>
+      <h1 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(32px,5vw,50px); margin:0 0 12px;">
+        Pilih <span class="grad-text">Game Interaktif</span>
+      </h1>
+      <p style="color:var(--muted); max-width:600px; margin:0;">
+        Pilih game yang ingin kamu mainkan untuk melatih pemahaman UI/UX dan shortcut Figma.
+      </p>
+    </div>
+
+    <div class="hub-grid hub-grid-2" style="gap:24px;">
+      <div class="hub-card" style="min-height:240px;">
+        <div>
+          <div class="hub-top"><span>🦊 GAME 1 · 2D PLATFORMER</span><span>🎮</span></div>
+          <h2 style="font-family:'Space Grotesk',sans-serif; margin:18px 0 8px;">Petualangan 2D UI/UX</h2>
+          <p style="color:var(--muted); font-size:14px; margin:0 0 22px;">
+            Kendalikan karakter rubah di arena 2D untuk melompat, mengumpulkan elemen UI/UX terbaik, dan menghindari bug desain.
+          </p>
+        </div>
+        <a class="btn-primary-glow" href="game.html" style="justify-content:center;">Mainkan Game 1 →</a>
+      </div>
+
+      <div class="hub-card" style="min-height:240px;">
+        <div>
+          <div class="hub-top"><span>🧩 GAME 2 · MEMORY MATCH</span><span>⌨️</span></div>
+          <h2 style="font-family:'Space Grotesk',sans-serif; margin:18px 0 8px;">Memory Match Shortcut Figma</h2>
+          <p style="color:var(--muted); font-size:14px; margin:0 0 22px;">
+            Asah ingatanmu dengan mencocokkan 6 pasangan shortcut keyboard &amp; tool Figma secepat mungkin!
+          </p>
+        </div>
+        <a class="btn-primary-glow" href="game-memory.html" style="justify-content:center;">Mainkan Game 2 →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">© 2026 Putu Rangga Raditya Putra (2455011007) · TRPL Undiksha</footer>
+</body>
+</html>
