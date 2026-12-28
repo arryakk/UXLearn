@@ -20,7 +20,7 @@
         <a href="#karya">Karya</a>
         <a href="#kontak">Kontak</a>
       </div>
-      <a class="nav-cta" href="kelasdigital/index.html">Kelas Digital →</a>
+      <a class="nav-cta" id="navAuthBtn" href="kelasdigital/index.html?next=home">Login →</a>
     </div>
   </nav>
 
@@ -35,7 +35,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn-primary-glow" href="#karya">Lihat Karya Mobile App ↓</a>
-          <a class="btn-glass" href="kelasdigital/index.html">Masuk Kelas Digital</a>
+          <a class="btn-glass" href="kelasdigital/index.html" onclick="openLmsWithAuth(event)">Masuk Kelas Digital</a>
           <a class="btn-glass" href="#kontak">Kontak Saya</a>
         </div>
       </div>
@@ -124,7 +124,7 @@
           </div>
         </a>
 
-        <a class="hub-card" href="kelasdigital/index.html">
+        <a class="hub-card" href="kelasdigital/index.html" onclick="openLmsWithAuth(event)">
           <div class="hub-top"><span>🏫</span><span>→</span></div>
           <div>
             <h3>Kelas Digital</h3>
@@ -315,6 +315,23 @@
       document.getElementById("cStatus").textContent = "✅ Mengarahkan ke WhatsApp...";
       e.target.reset();
     });
+
+    (function syncNavAuth() {
+      const btn = document.getElementById("navAuthBtn");
+      try {
+        const user = JSON.parse(localStorage.getItem("ux_session_user") || "null");
+        if (user && btn) {
+          btn.textContent = `👤 ${user.full_name || user.username} · LMS →`;
+          btn.href = "kelasdigital/lms.html";
+        }
+      } catch {}
+    })();
+
+    function openLmsWithAuth(e) {
+      e.preventDefault();
+      const user = localStorage.getItem("ux_session_user");
+      location.href = user ? "kelasdigital/lms.html" : "kelasdigital/index.html";
+    }
 
     function openGameWithAuth(e) {
       e.preventDefault();

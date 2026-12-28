@@ -51,7 +51,7 @@
         <a href="index.html#karya">Karya</a>
         <a href="index.html#kontak">Kontak</a>
       </div>
-      <a class="nav-cta" href="kelasdigital/index.html">Kelas Digital →</a>
+      <a class="nav-cta" id="navAuthBtn" href="kelasdigital/index.html?next=home">Login →</a>
     </div>
   </nav>
 
@@ -88,7 +88,7 @@
     <section style="margin-top:42px;">
       <span class="section-label">Jelajahi Juga</span>
       <div class="hub-grid hub-grid-3">
-        <a class="hub-card" href="games.html">
+        <a class="hub-card" href="#" onclick="if(!localStorage.getItem('ux_session_user')){event.preventDefault();location.href='kelasdigital/index.html?next=games';}else{this.href='games.html';}">
           <div class="hub-top"><span>🎮</span><span>→</span></div>
           <div><h3>Game Interaktif</h3><p>Pilih Game 2D UI/UX atau Memory Match UI/UX.</p></div>
         </a>
@@ -105,6 +105,17 @@
   </main>
 
   <footer class="site-footer">© 2026 Putu Rangga Raditya Putra (2455011007) · TRPL Undiksha</footer>
+
+  <script>
+    try {
+      const u = JSON.parse(localStorage.getItem("ux_session_user") || "null");
+      const btn = document.getElementById("navAuthBtn");
+      if (u && btn) {
+        btn.textContent = `👤 ${u.full_name || u.username} · LMS →`;
+        btn.href = "kelasdigital/lms.html";
+      }
+    } catch {}
+  </script>
 
   <script>
     const lessons = [

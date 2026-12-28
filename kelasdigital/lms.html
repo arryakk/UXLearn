@@ -380,7 +380,7 @@
 
     function logoutLms() {
       localStorage.removeItem("ux_session_user");
-      location.href = "index.html";
+      location.href = "index.html?switch=1";
     }
 
     const params = new URLSearchParams(location.search);
